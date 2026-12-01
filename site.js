@@ -592,127 +592,40 @@ if (row) {
 }
 
 /*
- * The iPad-style pointer follows the mouse exactly, appearing once it
- * moves and fading when it leaves the window. Over a link it snaps to it;
- * over something that opens or plays, it says so. It starts once there's
- * a mouse or trackpad, when the page loads or when one is plugged in.
+ * The iPad-style pointer, from pointer.js. Over a link it snaps to it;
+ * over something that opens or plays, it says so.
  */
-function point() {
-  const pointer = document.createElement("div");
-  pointer.className = "pointer";
-  document.body.append(pointer);
-  document.documentElement.classList.add("pointing");
+const snaps = ".home[href], .case-back, .case p a, .contact a, .pill, .case .talks li > a";
+const plays = ".case figure .talk";
 
-  const snaps = ".home[href], .case-back, .case p a, .contact a, .pill, .case .talks li > a";
-  const plays = ".case figure .talk";
-
-  // how wide each label is, for the pill to fit it
-  const measure = document.createElement("canvas").getContext("2d");
-  measure.font = '500 13px -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif';
-  let mode = "free";
-  let target = null;
-  let x = 0;
-  let y = 0;
-  let glide = 0;
-
-  function place() {
-    if (mode === "snap") {
-      const box = target.getBoundingClientRect();
-      // a pill becomes the pointer's own shape; anything else gets a soft
-      // box a little bigger than it
-      const pill = target.classList.contains("pill");
-      pointer.style.setProperty("--w", `${box.width + (pill ? 0 : 16)}px`);
-      pointer.style.setProperty("--h", `${box.height + (pill ? 0 : 8)}px`);
-      pointer.style.setProperty("--r", pill ? `${box.height / 2}px` : "8px");
-      pointer.style.translate = `${box.left + box.width / 2}px ${box.top + box.height / 2}px`;
-    } else if (mode === "label") {
-      const width = Math.ceil(measure.measureText(pointer.dataset.label).width) + 28;
-      pointer.style.setProperty("--w", `${width}px`);
-      pointer.style.setProperty("--h", "32px");
-      pointer.style.setProperty("--r", "16px");
-      pointer.style.translate = `${x}px ${y}px`;
-    } else {
-      pointer.style.setProperty("--w", "24px");
-      pointer.style.setProperty("--h", "24px");
-      pointer.style.setProperty("--r", "12px");
-      // translate, which applies after scale, so pressing shrinks it in place
-      pointer.style.translate = `${x}px ${y}px`;
-    }
-  }
-
-  function aim(next, element) {
-    // onto, off or between links, the shape glides there
-    if ((next === "snap" || mode === "snap") && (next !== mode || element !== target)) {
-      pointer.classList.add("gliding");
-      clearTimeout(glide);
-      glide = setTimeout(() => pointer.classList.remove("gliding"), 180);
-    }
-    if (next !== "label") delete pointer.dataset.label;
-    mode = next;
-    target = element;
-    pointer.classList.toggle("snapped", next === "snap");
-    pointer.classList.toggle("labelled", next === "label");
-  }
-
-  // what the pointer is over decides its shape
-  function update(under = document.elementFromPoint(x, y)) {
-    // mid-transition the browser finds only the page itself under the
-    // mouse; the ⓘ never moves, so a pill on it stays there
-    if (under === document.documentElement && target?.closest(".info")) under = target;
-    const link = under?.closest(snaps);
-    const info = under?.closest(".info");
-    const play = under?.closest(plays);
-    const handle = under?.closest(".lid-toggle");
-    const opens = !document.body.classList.contains("reading") && under?.closest(".device[data-case]");
+const pointAt = startPointer((under, { y, target }) => {
+  // mid-transition the browser finds only the page itself under the
+  // mouse; the ⓘ never moves, so a pill on it stays there
+  if (under === document.documentElement && target?.closest(".info")) under = target;
+  const link = under?.closest(snaps);
+  const info = under?.closest(".info");
+  const play = under?.closest(plays);
+  const handle = under?.closest(".lid-toggle");
+  const opens = !document.body.classList.contains("reading") && under?.closest(".device[data-case]");
+  const laptop = under?.closest(".laptop.model-ready");
+  const aboveLid = laptop && y < laptop.querySelector(".lid-toggle").getBoundingClientRect().top;
+  if (handle || aboveLid) return null;
+  if (link) return { snap: link };
+  if (info || play || opens) {
     // the ⓘ says in words what it opens, or that it closes
     const about = document.getElementById("about").hidden ? "About" : "Close";
-    const laptop = under?.closest(".laptop.model-ready");
-    const aboveLid = laptop && y < laptop.querySelector(".lid-toggle").getBoundingClientRect().top;
-    if (handle || aboveLid) aim("free", null);
-    else if (link) aim("snap", link);
-    else if (info || play || opens) {
-      pointer.dataset.label = info ? about : play ? "Play" : "Case study";
-      aim("label", info || play || opens);
-    } else aim("free", null);
-    place();
+    return { label: info ? about : play ? "Play" : "Case study", over: info || play || opens };
   }
+});
 
-  addEventListener("pointermove", (event) => {
-    if (event.pointerType !== "mouse" || !fine.matches) return;
-    x = event.clientX;
-    y = event.clientY;
-    update(event.target instanceof Element ? event.target : null);
-    pointer.classList.add("shown");
-  });
-
-  /*
-   * A click can change what's under a pointer that hasn't moved, opening
-   * a case study or a video, and so can scrolling; the shape follows
-   * straight away rather than on the next move.
-   */
-  addEventListener("click", () => {
-    requestAnimationFrame(() => update());
-    setTimeout(() => update(), 700); // once a view transition has settled
-  });
-  addEventListener("popstate", () => setTimeout(() => update(), 700));
-  // the moment a case study or About opens or closes, so the ⓘ's word switches with it
-  addEventListener("route", () => update());
-  addEventListener("lidchange", () => update());
-  addEventListener("scroll", () => update(), { passive: true });
-  document.querySelector(".player").addEventListener("close", () => update());
-
-  document.documentElement.addEventListener("pointerleave", () => pointer.classList.remove("shown"));
-  addEventListener("pointerdown", () => pointer.classList.add("pressed"));
-  addEventListener("pointerup", () => pointer.classList.remove("pressed"));
-
-  // and when the mouse goes, the pointer goes with it
-  fine.addEventListener("change", () => {
-    if (!fine.matches) pointer.classList.remove("shown");
-  });
-}
-
-if (fine.matches) point();
-else fine.addEventListener("change", point, { once: true });
+// opening or closing a case study, About or a talk changes what's under a
+// mouse that hasn't moved, once a view transition has settled
+addEventListener("click", () => setTimeout(() => pointAt(), 700));
+addEventListener("popstate", () => setTimeout(() => pointAt(), 700));
+// the moment a case study or About opens or closes, so the ⓘ's word switches with it
+addEventListener("route", () => pointAt());
+addEventListener("lidchange", () => pointAt());
+document.querySelector(".player").addEventListener("close", () => pointAt());
 
 /*
  * A product with a case study opens it when clicked. The address becomes
@@ -822,12 +735,6 @@ history.scrollRestoration = "manual";
 let routeFinished = Promise.resolve();
 function route(animate) {
   let id = pageOf(location.pathname);
-  // the CV is a page of its own; Netlify serves it at /cv, but a server
-  // that answers /cv with this page, as the local one does, is sent there
-  if (id === "cv") {
-    location.replace("/cv.html");
-    return;
-  }
   // an address that names no page shows the shelf, at the shelf's address
   if (id && !document.getElementById(id)?.classList.contains("case")) {
     history.replaceState(null, "", "/");
