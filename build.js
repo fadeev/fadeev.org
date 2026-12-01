@@ -65,7 +65,9 @@ for (const [id, { title, description, alt }] of Object.entries(pages)) {
   page = swap(page, /(<meta property="og:url" content=")[^"]*(")/, url);
   page = swap(page, /(<meta property="og:title" content=")[^"]*(")/, `${title} · ${name}`);
   page = swap(page, /(<meta property="og:description" content=")[^"]*(")/, escape(description));
-  page = swap(page, /(<meta property="og:image" content=")[^"]*(")/, `${site}/images/preview-${id}.jpg`);
+  // the same ?v= as the shelf's own preview, so a retaken picture isn't served from a cache
+  const version = html.match(/images\/preview\.jpg(\?v=[^"]*)?"/)[1] ?? "";
+  page = swap(page, /(<meta property="og:image" content=")[^"]*(")/, `${site}/images/preview-${id}.jpg${version}`);
   page = swap(page, /(<meta property="og:image:alt" content=")[^"]*(")/, escape(alt));
   writeFileSync(`${__dirname}/${id}.html`, page);
   console.log(`${id}.html`);

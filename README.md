@@ -27,4 +27,4 @@ npx @gltf-transform/cli@4 optimize source.glb laptop-3d/macbook.glb --compress m
 
 Netlify hosts the site. On each deploy it runs `node build.js`, which writes a copy of `index.html` for each page (`anuma.html`, `zetachain.html`, `ignite.html`, `about.html`) with that page's own title, description and link preview, and `netlify.toml` serves them at `/anuma` and the rest. The copies aren't kept in the repository.
 
-The link previews are screenshots in `images/preview*.jpg`, 2400 by 1260, retaken by hand when a page's top changes.
+The link previews are screenshots in `images/preview*.jpg`, 2400 by 1260, retaken by hand when a page's top changes: the page at the top of a 1200×630 window at 2×, with the ⓘ, Back, the cat and the shelf's Terminal windows hidden and the recordings on their first frame. After retaking them, raise the `?v=` on `preview.jpg` in `index.html` (the build gives every page's preview the same one), so X, LinkedIn, Slack and Messages fetch the new pictures instead of cached ones.
