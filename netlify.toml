@@ -25,6 +25,12 @@
   to = "/about.html"
   status = 200
 
+# the CV, a page of its own rather than one the shelf opens
+[[redirects]]
+  from = "/cv"
+  to = "/cv.html"
+  status = 200
+
 # Any other address gets the shelf, marked as not found, and the page
 # itself moves the address back to /
 [[redirects]]

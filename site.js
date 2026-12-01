@@ -822,6 +822,12 @@ history.scrollRestoration = "manual";
 let routeFinished = Promise.resolve();
 function route(animate) {
   let id = pageOf(location.pathname);
+  // the CV is a page of its own; Netlify serves it at /cv, but a server
+  // that answers /cv with this page, as the local one does, is sent there
+  if (id === "cv") {
+    location.replace("/cv.html");
+    return;
+  }
   // an address that names no page shows the shelf, at the shelf's address
   if (id && !document.getElementById(id)?.classList.contains("case")) {
     history.replaceState(null, "", "/");

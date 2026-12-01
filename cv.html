@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV · Denis Fadeev</title>
+<meta name="description" content="Denis Fadeev's CV: product engineer at Anuma, Head of Developer Experience at ZetaChain, and creator of Ignite CLI at Tendermint.">
+<link rel="canonical" href="https://fadeev.org/cv">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://fadeev.org/cv">
+<meta property="og:title" content="CV · Denis Fadeev">
+<meta property="og:description" content="Denis Fadeev's CV: product engineer at Anuma, Head of Developer Experience at ZetaChain, and creator of Ignite CLI at Tendermint.">
+<meta property="og:image" content="https://fadeev.org/images/preview-about.jpg?v=2">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta name="twitter:card" content="summary_large_image">
+<!--
+  The CV, as a page of the site: the same type and column as a case study,
+  dates down the left like the lists of talks. Printing it, or Save as PDF,
+  gives the same CV on paper, so there's no separate PDF to keep up to date.
+-->
+<style>
+  :root {
+    --text: #111;
+    --muted: #6e6e73;
+    --rule: #ececec;
+    --side: 2rem;
+    --doc: min(680px, 100vw - 2 * var(--side));
+  }
+
+  @media (max-width: 700px) {
+    :root {
+      --side: 16px;
+    }
+  }
+
+  html {
+    background: #fff;
+  }
+
+  body {
+    margin: 0;
+    background: #fff;
+    color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* the name leads home, as it does from a case study, and the PDF button sits across from it */
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: var(--doc);
+    margin: 0 auto;
+    padding-top: clamp(1.5rem, 7vh, 4rem);
+  }
+
+  .home {
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  .save {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.95rem;
+    border: 0;
+    border-radius: 999px;
+    background: #f2f2f2;
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .save:hover {
+    background: #e9e9e9;
+  }
+
+  .save svg {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  main {
+    width: var(--doc);
+    margin: 0 auto;
+    padding: 3rem 0 8rem;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 36px;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  .role {
+    margin: 0.3rem 0 0;
+    color: var(--muted);
+  }
+
+  /* where to write, on one line that wraps */
+  .reach {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    margin: 0.9rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 15px;
+  }
+
+  .reach a {
+    text-decoration: underline;
+    text-decoration-color: rgb(0 0 0 / 0.25);
+    text-underline-offset: 0.2em;
+  }
+
+  .reach a:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .lede {
+    margin: 2rem 0 0;
+    font-size: 19px;
+    line-height: 1.5;
+  }
+
+  h2 {
+    margin: 3rem 0 0.5rem;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  /* each role on a ruled row, its dates down the left */
+  .jobs {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--rule);
+  }
+
+  .job {
+    display: grid;
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    gap: 1.25rem;
+    padding: 1.1rem 0 1.2rem;
+    border-bottom: 1px solid var(--rule);
+    break-inside: avoid;
+  }
+
+  .when {
+    margin: 0;
+    padding-top: 0.15rem;
+    color: var(--muted);
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+
+  h3 span {
+    font-weight: 400;
+    color: var(--muted);
+  }
+
+  .job p,
+  .job ul {
+    margin: 0.35rem 0 0;
+  }
+
+  .job ul {
+    padding-left: 1.1rem;
+    list-style: disc;
+  }
+
+  .job li + li {
+    margin-top: 0.2rem;
+  }
+
+  .job li::marker {
+    color: var(--muted);
+  }
+
+  code {
+    font: 0.88em ui-monospace, "SF Mono", Menlo, monospace;
+    white-space: nowrap;
+  }
+
+  /* the roles of one company, one under another inside its row */
+  .step {
+    margin-top: 1rem;
+  }
+
+  .step h4 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  .step h4 span {
+    margin-left: 0.4rem;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .plain p {
+    margin: 0 0 0.6rem;
+  }
+
+  .plain a {
+    text-decoration: underline;
+    text-decoration-color: rgb(0 0 0 / 0.25);
+    text-underline-offset: 0.2em;
+  }
+
+  /* on a phone, the dates go above each role */
+  @media (max-width: 560px) {
+    .job {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.2rem;
+    }
+
+    .lede {
+      font-size: 18px;
+    }
+  }
+
+  /*
+   * On paper: no button, the name as the heading, smaller type and tighter
+   * rows, and a role never split across two pages.
+   */
+  @page {
+    margin: 12mm 15mm;
+  }
+
+  @media print {
+    body {
+      font-size: 10pt;
+      line-height: 1.38;
+    }
+
+    .top,
+    main {
+      width: auto;
+    }
+
+    .top {
+      padding-top: 0;
+    }
+
+    .home {
+      font-size: 20pt;
+    }
+
+    .save {
+      display: none;
+    }
+
+    main {
+      padding: 0.4rem 0 0;
+    }
+
+    h1 {
+      display: none;
+    }
+
+    .role {
+      margin-top: 0;
+    }
+
+    .reach {
+      font-size: 9.5pt;
+    }
+
+    .reach a {
+      text-decoration: none;
+    }
+
+    .lede {
+      margin-top: 0.8rem;
+      font-size: 10.5pt;
+    }
+
+    h2 {
+      margin: 1.3rem 0 0.2rem;
+      font-size: 12pt;
+      break-after: avoid;
+    }
+
+    .job {
+      grid-template-columns: 8.2rem minmax(0, 1fr);
+      gap: 0.9rem;
+      padding: 0.6rem 0 0.7rem;
+    }
+
+    .when {
+      white-space: nowrap;
+    }
+
+    .when,
+    .step h4 span {
+      font-size: 9pt;
+    }
+
+    h3,
+    .step h4 {
+      font-size: 10.5pt;
+    }
+
+    .step {
+      margin-top: 0.55rem;
+    }
+
+    .step {
+      break-inside: avoid;
+    }
+
+    .ignite {
+      break-inside: auto;
+    }
+  }
+</style>
+</head>
+<body>
+  <header class="top">
+    <a class="home" href="/">Denis Fadeev</a>
+    <button class="save" type="button" onclick="print()">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13h10"/></svg>
+      Save as PDF
+    </button>
+  </header>
+
+  <main>
+    <h1>CV</h1>
+    <p class="role">Product engineer · Yerevan, Armenia</p>
+    <ul class="reach">
+      <li><a href="mailto:denis@fadeev.org">denis@fadeev.org</a></li>
+      <li><a href="https://fadeev.org">fadeev.org</a></li>
+      <li><a href="https://www.linkedin.com/in/denis-fadeev/">linkedin.com/in/denis-fadeev</a></li>
+      <li><a href="https://github.com/fadeev">github.com/fadeev</a></li>
+    </ul>
+
+    <p class="lede">I turn new technology into products people can use, and I care about the last mile: the interface, the defaults and the docs that make a hard system feel obvious.</p>
+
+    <h2>Experience</h2>
+    <ol class="jobs">
+      <li class="job">
+        <p class="when">Oct 2025 – Nov 2026</p>
+        <div>
+          <h3>Product Engineer <span>· Anuma</span></h3>
+          <p>Multiplayer AI for real life: it learns what you're into and helps you find the right people nearby to meet. Live in New York, with over 200,000 users.</p>
+          <ul>
+            <li>Built People Nearby on the web, iOS and Android: the map, Vibe checks, meetups, and matching from what Anuma knows about you.</li>
+            <li>Designed and built the core chat and app experience: a memory that learns what you're into, glass that feels native on iOS, and replies that stream in without jumps.</li>
+            <li>Made the product calls end to end, from interaction design and defaults to polish.</li>
+            <li>Worked on the Anuma SDK in TypeScript, its starter apps for Next.js, Expo, Telegram and Node, and its docs.</li>
+          </ul>
+        </div>
+      </li>
+
+      <li class="job">
+        <p class="when">Apr 2023 – Oct 2025</p>
+        <div>
+          <h3>Head of Developer Experience <span>· ZetaChain</span></h3>
+          <p>Built the developer experience from the ground up, so one command gives a working universal app across EVM chains, Solana, Sui, Bitcoin and TON.</p>
+          <ul>
+            <li>Built the Toolkit (a TypeScript SDK), the CLI (<code>npx zetachain new</code>) and Localnet, so developers could scaffold an app, call across chains and test without waiting on a testnet.</li>
+            <li>Shipped the example and standard universal contracts (tokens, NFTs, swaps) and the tutorials that walk through them.</li>
+            <li>Owned about 125 pages of docs, from getting started to the protocol reference, plus workshops, office hours and conference talks.</li>
+          </ul>
+        </div>
+      </li>
+
+      <li class="job ignite">
+        <p class="when">Jun 2019 – Jan 2023</p>
+        <div>
+          <h3>Ignite <span>· formerly Tendermint, the company behind the Cosmos SDK</span></h3>
+          <p>Created Ignite CLI, which dYdX, Celestia, Sei, Wormhole and Dymension were built with, along with dozens of other production chains and thousands of experiments.</p>
+
+          <div class="step">
+            <h4>Head of Developer Experience <span>Aug 2022 – Jan 2023</span></h4>
+            <ul>
+              <li>Ran community calls and workshops, helped developers get productive with Ignite CLI day to day, and rewrote the docs.</li>
+              <li>Spoke at Buckle Up and Build (Berlin, Lisbon), Cosmoverse 2022 (Medellín) and Istanbul Blockchain Week.</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h4>Vice President of Product <span>Jan – Jul 2022</span></h4>
+            <ul>
+              <li>Led the engineering team that made Ignite CLI the main developer tool in Cosmos, used by production chains including Neutron, Lava, Dymension, Stride, Kujira, Coreum and Kyve.</li>
+              <li>Set Ignite CLI's product direction after the company took the Ignite name, and led development of one of the more advanced Cosmos SDK chains built with it.</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h4>Director of Developer Experience <span>Jun 2020 – Jan 2022</span></h4>
+            <ul>
+              <li>Designed and built the first version of Ignite CLI, then called Starport, and built the engineering team around it from scratch.</li>
+              <li>Shipped one-command chain scaffolding and a local serve, so a team gets a working Cosmos SDK chain and app as plain code in its own repository.</li>
+              <li>Started SPN, a chain for launching other Cosmos SDK chains from the same CLI.</li>
+              <li>Wrote the introductory tutorials thousands of developers started from, created and ran the Ignite Discord (about 2,000 developers), and judged and mentored at HackAtom.</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <h4>Front-end Engineer <span>Jun 2019 – Jun 2020</span></h4>
+            <ul>
+              <li>Built the VuePress docs system used by Tendermint Core, the Cosmos SDK, the Cosmos Hub, Evmos, BandChain, Kava, Keplr, CosmWasm and others.</li>
+              <li>Built the redesigned Tendermint website, the HackAtom SFBW site, a real-time IBC explorer, a simple web wallet and a UI for blockchain simulations.</li>
+            </ul>
+          </div>
+        </div>
+      </li>
+
+      <li class="job">
+        <p class="when">Aug – Nov 2022</p>
+        <div>
+          <h3>Blockchain Engineer <span>· Strangelove Ventures</span></h3>
+          <ul>
+            <li>Prototyped the first version of Noble with Ignite CLI and the Cosmos SDK: a chain for issuing stablecoins, with access controls, blocklisting and control over IBC transfers. Circle later chose Noble for native USDC in Cosmos.</li>
+            <li>Drafted the spec for a chain naming service, a module that maps chains and tokens to their IBC clients and channels, so chains can publish information about themselves through interchain accounts.</li>
+          </ul>
+        </div>
+      </li>
+
+      <li class="job">
+        <p class="when">Feb – Jun 2019</p>
+        <div>
+          <h3>Senior Front-end Developer <span>· Teleport Media</span></h3>
+          <p>Built the internal dashboard for a peer-to-peer content delivery network: authentication, charts and real-time data over WebSockets, on desktop and mobile.</p>
+        </div>
+      </li>
+
+      <li class="job">
+        <p class="when">Oct 2018 – Jun 2019</p>
+        <div>
+          <h3>UX Designer <span>· ICS</span></h3>
+          <p>Redesigned an internal tool for building enterprise software, built a front end that generates forms from an OData server's type metadata, and designed and built a mobile-first app for health professionals to enter patients' data.</p>
+        </div>
+      </li>
+    </ol>
+
+    <h2>Talks</h2>
+    <div class="plain">
+      <p>Keynotes, workshops, panels and live demos at dozens of conferences, from ETHSeoul and Web3 Festival in Hong Kong to Cosmoverse in Medellín. Recordings are on the <a href="/zetachain">ZetaChain</a> and <a href="/ignite">Tendermint</a> pages.</p>
+    </div>
+
+    <h2>Education</h2>
+    <div class="plain">
+      <p>Bachelor's degree in Business Administration and Management, Higher School of Economics, 2007–2011</p>
+    </div>
+
+    <h2>Languages</h2>
+    <div class="plain">
+      <p>English and Russian, both native or bilingual</p>
+    </div>
+  </main>
+</body>
+</html>
