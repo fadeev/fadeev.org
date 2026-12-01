@@ -83,6 +83,29 @@ a {
   letter-spacing: -0.01em;
 }
 
+/* under the name, what Denis does and is looking for; a case study has the name alone */
+.tagline {
+  margin: 0.2rem 0 0;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.reading .tagline {
+  display: none;
+}
+
+/* on a narrow phone it won't fit on one line, so it takes two, split where the dot was */
+@media (max-width: 440px) {
+  .tagline span {
+    display: block;
+  }
+
+  .tagline .dot {
+    display: none;
+  }
+}
+
 /*
  * About waits behind an ⓘ in the window's corner, clear of the products,
  * and on the About page it turns into a ⓧ that closes it again
@@ -164,13 +187,14 @@ body:has(#about:not([hidden])) .info .dot {
  */
 body {
   --name: 1.8rem; /* the name's line */
+  --tagline: 1.5rem; /* the line under it, on the shelf */
   --above: clamp(2rem, 8vh, 5rem); /* between the name and the tallest product */
   --aspect: tan(atan2(var(--vw), var(--screen)));
   --tallest: clamp(0.62, 0.62 + (var(--aspect) - 1.6) * 0.6, 0.7);
   /* the column the laptop's base and the display's body are as wide as */
   --scol: min(
     var(--screen) * var(--tallest) * 1654 / 1359,
-    (var(--screen) - 3rem - var(--dcap) - var(--name) - var(--above)) * 1654 / 1359,
+    (var(--screen) - 3rem - var(--dcap) - var(--name) - var(--tagline) - var(--above)) * 1654 / 1359,
     (100vw - 2 * var(--side)) * 1654 / 1854,
     100vw * 0.58
   );
@@ -192,8 +216,8 @@ body {
   --phone-left: max(var(--scol) * 100 / 486, 17vw);
   /* how much taller than the laptop the tallest product stands */
   --taller: calc(max(var(--scol) * 1359 / 1654, var(--phone-h)) - var(--laptop-h));
-  /* above the laptop's top: the name, and the tallest product's extra height */
-  --lead: calc(var(--name) + var(--above) + var(--taller));
+  /* above the laptop's top: the name and the line under it, and the tallest product's extra height */
+  --lead: calc(var(--name) + var(--tagline) + var(--above) + var(--taller));
   /* everything, top to bottom, which is centred in the window */
   --extent: calc(var(--lead) + var(--laptop-h) + var(--dcap));
   display: flex;
@@ -203,6 +227,13 @@ body {
   width: max-content;
   min-width: 100%;
   height: var(--screen);
+}
+
+/* where the line under the name takes two (see .tagline) */
+@media (max-width: 440px) {
+  body {
+    --tagline: 2.8rem;
+  }
 }
 
 /*
@@ -226,7 +257,7 @@ html::-webkit-scrollbar {
   flex: none;
   display: flex;
   align-items: flex-end;
-  padding: calc(var(--name) + var(--above)) max(var(--side), (100vw - var(--scol) * 1854 / 1654) / 2) 0 var(--side);
+  padding: calc(var(--name) + var(--tagline) + var(--above)) max(var(--side), (100vw - var(--scol) * 1854 / 1654) / 2) 0 var(--side);
 }
 
 /* one job: its product and caption; dragged past either end, the products stretch by --stretch */

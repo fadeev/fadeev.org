@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CV · Denis Fadeev</title>
-<meta name="description" content="Denis Fadeev's CV: product engineer at Anuma, Head of Developer Experience at ZetaChain, and creator of Ignite CLI at Tendermint.">
+<meta name="description" content="Denis Fadeev's CV: a product and design engineer in consumer AI and crypto, formerly at Anuma, ZetaChain and Ignite (Tendermint).">
 <link rel="canonical" href="https://fadeev.org/cv">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://fadeev.org/cv">
 <meta property="og:title" content="CV · Denis Fadeev">
-<meta property="og:description" content="Denis Fadeev's CV: product engineer at Anuma, Head of Developer Experience at ZetaChain, and creator of Ignite CLI at Tendermint.">
+<meta property="og:description" content="Denis Fadeev's CV: a product and design engineer in consumer AI and crypto, formerly at Anuma, ZetaChain and Ignite (Tendermint).">
 <meta property="og:image" content="https://fadeev.org/images/preview-about.jpg?v=2">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1260">
@@ -146,6 +146,11 @@
     line-height: 1.5;
   }
 
+  /* and the path here, at the size of everything else */
+  .summary {
+    margin: 1rem 0 0;
+  }
+
   h2 {
     margin: 3rem 0 0.5rem;
     font-size: 20px;
@@ -232,11 +237,29 @@
     font-variant-numeric: tabular-nums;
   }
 
-  .plain p {
-    margin: 0 0 0.6rem;
+  /* the short sections after the jobs, each named down the left like a date */
+  .more {
+    margin-top: 2.5rem;
   }
 
-  .plain a {
+  .more section {
+    display: grid;
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: baseline;
+    margin-top: 1rem;
+  }
+
+  .more h2 {
+    margin: 0;
+    font-size: 16px;
+  }
+
+  .more p {
+    margin: 0;
+  }
+
+  .more a {
     text-decoration: underline;
     text-decoration-color: rgb(0 0 0 / 0.25);
     text-underline-offset: 0.2em;
@@ -244,7 +267,8 @@
 
   /* on a phone, the dates go above each role */
   @media (max-width: 560px) {
-    .job {
+    .job,
+    .more section {
       grid-template-columns: minmax(0, 1fr);
       gap: 0.2rem;
     }
@@ -256,16 +280,17 @@
 
   /*
    * On paper: no button, the name as the heading, smaller type and tighter
-   * rows, and a role never split across two pages.
+   * rows, and no job or bullet split across two pages, so it fits on two
+   * sheets of A4 or Letter.
    */
   @page {
-    margin: 12mm 15mm;
+    margin: 10mm 15mm;
   }
 
   @media print {
     body {
       font-size: 10pt;
-      line-height: 1.38;
+      line-height: 1.33;
     }
 
     .top,
@@ -319,7 +344,7 @@
     .job {
       grid-template-columns: 8.2rem minmax(0, 1fr);
       gap: 0.9rem;
-      padding: 0.6rem 0 0.7rem;
+      padding: 0.5rem 0 0.6rem;
     }
 
     .when {
@@ -340,8 +365,30 @@
       margin-top: 0.55rem;
     }
 
-    .step {
+    /* a role can run onto the next page, but not a bullet, and its title stays with what follows */
+    .step h4 {
+      break-after: avoid;
+    }
+
+    .job li {
       break-inside: avoid;
+    }
+
+    .more {
+      margin-top: 1rem;
+    }
+
+    .more section {
+      grid-template-columns: 8.2rem minmax(0, 1fr);
+      gap: 0.9rem;
+      margin-top: 0.45rem;
+      break-inside: avoid;
+    }
+
+    /* a name sits beside its line here, so it needn't keep the next one on its page */
+    .more h2 {
+      font-size: 10.5pt;
+      break-after: auto;
     }
 
     .ignite {
@@ -361,7 +408,7 @@
 
   <main>
     <h1>CV</h1>
-    <p class="role">Product engineer · Yerevan, Armenia</p>
+    <p class="role">Product and Design Engineer · Consumer AI and crypto · Yerevan, Armenia</p>
     <ul class="reach">
       <li><a href="mailto:denis@fadeev.org">denis@fadeev.org</a></li>
       <li><a href="https://fadeev.org">fadeev.org</a></li>
@@ -370,6 +417,7 @@
     </ul>
 
     <p class="lede">I turn new technology into products people can use, and I care about the last mile: the interface, the defaults and the docs that make a hard system feel obvious.</p>
+    <p class="summary">Most recently I was a product engineer at Anuma, which helps people find the right people nearby and meet in real life. It's live in New York with over 200,000 users. Before that I led developer experience at ZetaChain, and at Ignite I went from front-end engineer to creating Starport, now Ignite CLI, and then to VP of Product.</p>
 
     <h2>Experience</h2>
     <ol class="jobs">
@@ -377,12 +425,15 @@
         <p class="when">Oct 2025 – Nov 2026</p>
         <div>
           <h3>Product Engineer <span>· Anuma</span></h3>
-          <p>Multiplayer AI for real life: it learns what you're into and helps you find the right people nearby to meet. Live in New York, with over 200,000 users.</p>
+          <p>Multiplayer AI for real life. I owned the app's UX, and the part of the product that turns memory and chat into people you actually meet nearby.</p>
           <ul>
-            <li>Built People Nearby on the web, iOS and Android: the map, Vibe checks, meetups, and matching from what Anuma knows about you.</li>
-            <li>Designed and built the core chat and app experience: a memory that learns what you're into, glass that feels native on iOS, and replies that stream in without jumps.</li>
-            <li>Made the product calls end to end, from interaction design and defaults to polish.</li>
-            <li>Worked on the Anuma SDK in TypeScript, its starter apps for Next.js, Expo, Telegram and Node, and its docs.</li>
+            <li>Shipped People Nearby from launch: a live map, Vibe checks, DMs that start as requests, meetups, and daily intros matched from what Anuma knows about you.</li>
+            <li>Designed how the AI picks its tools by meaning, and built generative UI in chat: live app previews, PDFs and maps.</li>
+            <li>Built the on-device memory that learns what you're into: topics grouped by meaning, personal details stripped before every request, and 1,000 memories loading in about 2 seconds instead of over 20.</li>
+            <li>Wrote native iOS modules in Swift for a glass UI that feels native, and cut switching chat tabs from about 1.5 seconds to under 200 ms.</li>
+            <li>Owned the product decisions end to end, from interaction design and defaults to polish, not just the implementation.</li>
+            <li>Shipped the crypto features: Universal Sign In, Privy wallets and rewards cashout.</li>
+            <li>Shipped the Anuma SDK in TypeScript, its starter apps for Next.js, Expo, Telegram and Node, and its docs, so builders can extend the same product.</li>
           </ul>
         </div>
       </li>
@@ -428,7 +479,7 @@
               <li>Designed and built the first version of Ignite CLI, then called Starport, and built the engineering team around it from scratch.</li>
               <li>Shipped one-command chain scaffolding and a local serve, so a team gets a working Cosmos SDK chain and app as plain code in its own repository.</li>
               <li>Started SPN, a chain for launching other Cosmos SDK chains from the same CLI.</li>
-              <li>Wrote the introductory tutorials thousands of developers started from, created and ran the Ignite Discord (about 2,000 developers), and judged and mentored at HackAtom.</li>
+              <li>Wrote the introductory tutorials thousands of developers started from, created and ran the Ignite Discord (about 2,000 developers), judged and mentored at HackAtom, and spoke at the Cosmos IBC launch and Interchain Conversations.</li>
             </ul>
           </div>
 
@@ -436,7 +487,7 @@
             <h4>Front-end Engineer <span>Jun 2019 – Jun 2020</span></h4>
             <ul>
               <li>Built the VuePress docs system used by Tendermint Core, the Cosmos SDK, the Cosmos Hub, Evmos, BandChain, Kava, Keplr, CosmWasm and others.</li>
-              <li>Built the redesigned Tendermint website, the HackAtom SFBW site, a real-time IBC explorer, a simple web wallet and a UI for blockchain simulations.</li>
+              <li>Built the redesigned Tendermint website, the HackAtom SFBW site, a real-time IBC explorer, a simple web wallet and a UI for blockchain simulations, and improved cosmos.network.</li>
             </ul>
           </div>
         </div>
@@ -470,19 +521,21 @@
       </li>
     </ol>
 
-    <h2>Talks</h2>
-    <div class="plain">
-      <p>Keynotes, workshops, panels and live demos at dozens of conferences, from ETHSeoul and Web3 Festival in Hong Kong to Cosmoverse in Medellín. Recordings are on the <a href="/zetachain">ZetaChain</a> and <a href="/ignite">Tendermint</a> pages.</p>
-    </div>
+    <div class="more">
+      <section>
+        <h2>Talks</h2>
+        <p>Keynotes, workshops, panels and live demos at dozens of conferences, from ETHSeoul and Web3 Festival in Hong Kong to Cosmoverse in Medellín. Recordings are on the <a href="/zetachain">ZetaChain</a> and <a href="/ignite">Tendermint</a> pages.</p>
+      </section>
 
-    <h2>Education</h2>
-    <div class="plain">
-      <p>Bachelor's degree in Business Administration and Management, Higher School of Economics, 2007–2011</p>
-    </div>
+      <section>
+        <h2>Education</h2>
+        <p>Bachelor's degree in Business Administration and Management, Higher School of Economics, 2007–2011</p>
+      </section>
 
-    <h2>Languages</h2>
-    <div class="plain">
-      <p>English and Russian, both native or bilingual</p>
+      <section>
+        <h2>Languages</h2>
+        <p>English and Russian, both native or bilingual</p>
+      </section>
     </div>
   </main>
 <script src="/pointer.js?v=1"></script>
