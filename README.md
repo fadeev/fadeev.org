@@ -19,6 +19,12 @@ The shelf shows WebP renders of the iPhone and Pro Display XDR. The Anuma and Te
 
 The ZetaChain laptop uses Three.js and the GLB in `laptop-3d/`. The build bundles its browser modules with esbuild. After editing those modules, run `node build.js` to refresh the bundles.
 
+`laptop-3d/macbook.glb` is meshopt-compressed with WebP textures, 1.2 MB down from 10.6 MB. Its named nodes stay as they were, since the lid's hinge and the screen are found by name. To compress a new version of the model the same way:
+
+```sh
+npx @gltf-transform/cli@4 optimize source.glb laptop-3d/macbook.glb --compress meshopt --texture-compress webp --texture-size 2048 --simplify false --join false --flatten false --instance false --palette false
+```
+
 Netlify hosts the site. On each deploy it runs `node build.js`, which writes a copy of `index.html` for each page (`anuma.html`, `zetachain.html`, `ignite.html`, `about.html`) with that page's own title, description and link preview, and `netlify.toml` serves them at `/anuma` and the rest. The copies aren't kept in the repository.
 
 The link previews are screenshots in `images/preview*.jpg`, 2400 by 1260, retaken by hand when a page's top changes.

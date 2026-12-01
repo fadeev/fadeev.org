@@ -1,5 +1,6 @@
 import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 export const closedAngle = T.MathUtils.degToRad(110);
@@ -13,7 +14,8 @@ export async function createMacBook(canvas) {
   scene.environmentIntensity = .36;
   room.dispose();
   pmrem.dispose();
-  const {scene: laptop} = await new GLTFLoader().loadAsync('/laptop-3d/macbook.glb');
+  // meshopt-compressed, with WebP textures, like the phone and display models
+  const {scene: laptop} = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('/laptop-3d/macbook.glb');
   const lid = laptop.getObjectByName('VCQqxpxkUlzqcJI_62');
   const screen = laptop.getObjectByName('Object_123');
   const hinge = new T.Group();
