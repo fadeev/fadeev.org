@@ -222,9 +222,9 @@
     <p class="lede">I worked on it from late 2025 to November 2026, on the web and in the iOS and Android apps, designing features and building them.</p>
 
     <h2>People Nearby</h2>
-    <p>I built the first version of People Nearby in the web and mobile apps: a full-screen map of the people around you, a sheet with a row of faces and your recent chats, profiles you can tap, and messages that start as a request. None of it opens until you share your own location.</p>
-    <p>Then came meetups, with pins on the map, attendees, RSVPs and hosting; and one thread for chatting with people and with the AI alike, where a Vibe check helps you start a first conversation. I also built parts of the backend behind the map: presence and live location, messaging and meetups.</p>
-    <p>Location is the most personal thing Anuma handles, so distances are never exact: positions snap to a grid about a kilometre across, and no one can work out where you are by measuring from a few places. Messages used to arrive by asking the server every few seconds, about 2,000 requests an hour for each open chat. I moved web and mobile onto one live stream that checks in about once a minute, and goes back to asking only if the stream drops.</p>
+    <p>I built the first version of People Nearby, on the web and in the mobile apps. It's a map of the people around you, with their faces and your recent chats in a sheet below. Tap a face to see the profile, and your first message to someone arrives as a request. None of it opens until you share your own location.</p>
+    <p>Then came meetups, which sit on the map as pins you can join or host. Chats with people and chats with the AI moved into one thread, where a Vibe check gives you something to open a first conversation with. I also built parts of the backend behind the map, for presence, live location, messaging and meetups.</p>
+    <p>Nobody on the map sees your exact distance. Positions snap to a grid about a kilometre across, so you can't find someone by measuring from a few places. At first the apps fetched new messages every few seconds, around 2,000 requests an hour for each open chat. I moved web and mobile onto one live stream instead. It checks in about once a minute, and only goes back to fetching if the stream drops.</p>
 
     <figure class="case-phone">
       <div class="iphone"><div class="iphone-inner"><div class="hardware-content"><video class="phone-clip" src="/images/anuma-dm.mp4" data-poster="/images/anuma-dm.jpg" muted loop playsinline preload="none"></video></div></div></div>
@@ -232,8 +232,8 @@
     </figure>
 
     <h2>Memory</h2>
-    <p>I replaced the list of memories with a profile built on the device from what Anuma knows about you: a memory of the day, and stickers on a cork board, piled up by subject, with a full-screen sticker book.</p>
-    <p>The sorting happens on the device: each memory's embedding is compared with those of a few hundred example sentences that ship with the app, rather than matched against lists of keywords. At first the profile took about 8 seconds to appear on the web, and a phone with a thousand memories spent 18 to 21 seconds reading them again on every launch. Shipping the examples ready-embedded and keeping each memory's reading, encrypted with the vault's key, brought that to about 0.3 seconds on the web and 0.4 on later launches, measured in the simulator.</p>
+    <p>I replaced the list of memories with a profile that Anuma builds on your device from what it knows about you. It shows a memory of the day, and stickers on a cork board, piled up by subject, that open into a full-screen sticker book.</p>
+    <p>The sorting runs on your device. It compares each memory's embedding with a few hundred example sentences that come with the app, instead of looking for keywords. The first version was slow. The profile took about 8 seconds to appear on the web, and a phone with a thousand memories spent 18 to 21 seconds rereading them on every launch. Shipping the examples already embedded, and caching each memory's reading encrypted with the vault key, got that down to about 0.3 seconds on the web and 0.4 on later launches, in the simulator.</p>
 
     <figure class="case-phone">
       <div class="iphone"><div class="iphone-inner"><div class="hardware-content"><video class="phone-clip" src="/images/anuma-memory.mp4" data-poster="/images/anuma-memory.jpg" muted loop playsinline preload="none"></video></div></div></div>
@@ -241,7 +241,7 @@
     </figure>
 
     <h2>Profile</h2>
-    <p>I redesigned the profile around the one other people see: photos, a bio Anuma drafts for you, and an aura that reads your vibe from your memories, all edited in place. Free today tells people nearby you're up for a plan, and your profile can be shared as a link or as a QR code that shimmers when you tap it.</p>
+    <p>I redesigned the profile around the version other people see, with your photos, a bio Anuma drafts for you, and an aura that reads your vibe from your memories. You edit all of it in place. Free today lets people nearby know you're up for a plan, and you can share your profile as a link or as a QR code that shimmers when you tap it.</p>
 
     <figure class="case-phone">
       <div class="iphone"><div class="iphone-inner"><div class="hardware-content"><video class="phone-clip" src="/images/anuma-profile.mp4" data-poster="/images/anuma-profile.jpg" muted loop playsinline preload="none"></video></div></div></div>
@@ -249,13 +249,13 @@
     </figure>
 
     <h2>Things the AI makes</h2>
-    <p>Anuma's assistant makes things as well as writing, and I built the pieces that show them: interactive apps that run right in the chat, safely sandboxed; documents it writes and renders on the device as real PDFs, with text you can select; and maps, timelines and photo collages that appear inside a reply as it streams in. Any app it makes can be saved as a tool it uses again later. For a while it made slide decks too, in an editor I built with a presentation mode and PowerPoint export.</p>
-    <p>Giving the model the right tools was a problem of its own. At first every request carried all sixty-odd of them. I moved to choosing them by meaning, comparing the request with each tool's description, and then kept a set switched on for the rest of the conversation, since a short follow-up says little about which tool it needs. A test checks every tool name the app uses against the live list, so a rename on the server is caught within a day instead of quietly breaking a feature for a month.</p>
-    <p>The apps it makes are checked, not just written: the model hears back whether the preview actually mounted, and when there's no preview to check, it reviews the design rather than trusting an empty list of errors. Small changes go in as patches, 64 to 99 percent smaller than rewriting the file. And in a chat between people, its instructions keep it from calling a place near one of them right for everyone, and nothing a person writes is ever drawn as one of its cards.</p>
+    <p>Anuma's assistant makes things as well as writing, and I built the parts that show them. Ask for an app and it runs in the chat, in a sandbox. Ask for a document and you get a PDF, rendered on your device, with text you can select. Maps, timelines and photo collages show up inside a reply while it's still streaming. You can save any app it makes as a tool, and it will use it again later. For a while it made slide decks too, in an editor I built with a presentation mode and PowerPoint export.</p>
+    <p>A lot of the work was deciding which tools the model gets. At first every request carried all sixty-odd of them. I changed that to picking tools by meaning, comparing the request with each tool's description. Short follow-ups say little about the tool they need, so once a set of tools is in use, it now stays on for the rest of the conversation. A test also checks every tool name the app uses against the server's live list. A renamed tool used to break a feature quietly for a month; now it's caught within a day.</p>
+    <p>When the model writes an app, it's told whether the preview actually mounted. If there's no preview to check, it reviews the design instead of trusting an empty list of errors. Small changes go in as patches, 64 to 99 percent smaller than rewriting the whole file. In a chat with several people, it's told not to call a place near one of them good for everyone, and nothing a person types is ever drawn as one of its cards.</p>
 
     <h2>Feeling native</h2>
-    <p>Then the details that make it feel like it belongs on an iPhone: glass that matches iOS 27's and really bends the content behind it, even in Safari; a glass menu that grows out of its button, on springs fitted to recordings of iOS; a sidebar that follows your finger from the edge of the screen; and replies that stream in smoothly, without flashes or jumps.</p>
-    <p>Much of it is native. I wrote six native modules for the app, among them the system sheet the Nearby map lives in. When UIKit re-clipped that sheet on every layout during a drag, undoing it within the same call took the frames that lost the top of the screen in a 60 fps recording from 74 to none. I measured before changing anything: in debug builds, sheet drags went from a 95th-percentile frame of 38.5 ms to 24.1 ms, and switching chat tabs from over a second to under 0.2 seconds. On Android, I moved the app to Material 3.</p>
+    <p>I also spent a lot of time on the details that make it feel at home on an iPhone. The glass matches iOS 27's and bends what's behind it, even in Safari. Menus grow out of their buttons, on springs I fitted to screen recordings of iOS. The sidebar follows your finger from the edge of the screen, and replies stream in without flashing or jumping.</p>
+    <p>A lot of this needed native code. I wrote six native modules for the app, including the system sheet the Nearby map sits in. UIKit kept re-clipping that sheet while you dragged it, so the top of the screen flickered: in a 60 fps recording, 74 frames lost it. Undoing the clip as soon as UIKit applied it brought that to zero. I also replaced a custom zoom transition of my own with the native one, once I found it was causing a freeze. Most of this started with measuring. In debug builds, the 95th-percentile frame of a sheet drag went from 38.5 to 24.1 ms, and switching chat tabs went from over a second to under 0.2 seconds. On Android, I moved the app to Material 3.</p>
 
     <figure class="case-clip">
       <video src="/images/anuma-liquid-glass.mp4" data-poster="/images/anuma-liquid-glass.jpg" width="1360" height="680" muted loop playsinline preload="none"></video>
@@ -263,7 +263,7 @@
     </figure>
 
     <h2>The SDK</h2>
-    <p>Under all of it is the TypeScript SDK that Anuma's AI runs on, which I worked on from the start: streaming replies, long-term memory, tool calling and end-to-end encryption, each a few lines of code. I built starter apps for it too, for Next.js, Expo, Telegram and AI agents, and wrote its docs.</p>
+    <p>Anuma's AI runs on a TypeScript SDK that I worked on from the start. It turns streaming replies, long-term memory, tool calling and end-to-end encryption into a few lines of code each. I also built its starter apps, for Next.js, Expo, Telegram and AI agents, and wrote its docs.</p>
 
     <div class="case-end">
       <p>Let's talk.</p>
@@ -283,7 +283,7 @@
 
     <p class="lede">When I joined ZetaChain in 2023, building a universal app, one that works across chains, Bitcoin included, meant reading a few pages of docs and working out the rest yourself. Over the next two and a half years I built the developer experience from the ground up: the tools, the contracts, the docs, and the talks and workshops that taught people to use them.</p>
 
-    <p class="lede">The goal was simple to say: one command should give a developer a working universal app, and from there, a guided path to apps that span every chain.</p>
+    <p class="lede">The goal was one command that gives a developer a working universal app, and from there, a guided path to apps that span every chain.</p>
 
     <figure class="case-wide">
       <a class="talk" href="https://www.youtube.com/watch?v=0mnr7yVn-rw" data-video="0mnr7yVn-rw" data-title="Bring Bitcoin to Web3 · Web3 Festival, Hong Kong, 2024" aria-label="Watch the talk Bring Bitcoin to Web3, 15 minutes">
@@ -530,7 +530,7 @@
 
     <p class="lede">Before that, I spent six years on developer tools for blockchains. I created Ignite CLI, which chains like dYdX, Celestia and Sei started from, and built and led the team behind it. Then I led developer experience at ZetaChain.</p>
 
-    <p class="lede">I've spoken at dozens of conferences, from ETHSeoul to Cosmoverse in Medellín: keynotes, workshops, panels and live demos.</p>
+    <p class="lede">I've given keynotes, workshops, panel talks and live demos at dozens of conferences, from ETHSeoul to Cosmoverse in Medellín.</p>
 
     <!-- availability: one sentence, to take out once the next thing starts -->
     <p class="lede">I left Anuma in November 2026 and I'm looking for what to build next. If you're working on something new, I'd like to hear about it.</p>
