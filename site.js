@@ -811,6 +811,14 @@ function nameDevice(id) {
   }
 }
 
+/*
+ * show() and hide() put the page where it belongs, so the browser doesn't
+ * restore it as well: going Back, it would scroll the case study sideways
+ * to where the shelf had been, just before the transition takes its picture
+ * of the page, and the product would fly home from the wrong place.
+ */
+history.scrollRestoration = "manual";
+
 let routeFinished = Promise.resolve();
 function route(animate) {
   let id = pageOf(location.pathname);
