@@ -825,6 +825,33 @@ body.reading {
   outline-offset: -1px;
 }
 
+/*
+ * a recording of the app on the phone, in the text: the phone's picture
+ * from the shelf, without its model, as tall as the window leaves room for
+ */
+.case-phone {
+  --phone-h: min(560px, var(--screen) * 0.7);
+  --k: tan(atan2(var(--phone-h), 900px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-block: 2rem 3rem;
+}
+
+.case-phone figcaption {
+  max-width: 22rem;
+  margin-top: 0.75rem;
+  text-align: center;
+}
+
+.phone-clip {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #fff;
+}
+
 .case-photos {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
