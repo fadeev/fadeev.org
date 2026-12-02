@@ -31,6 +31,22 @@
   to = "/cv.html"
   status = 200
 
+# the career timeline, made to be recorded; linked from nowhere and kept out of search
+[[redirects]]
+  from = "/timeline"
+  to = "/timeline.html"
+  status = 200
+
+[[headers]]
+  for = "/timeline"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/timeline.html"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
 # Any other address gets the shelf, marked as not found, and the page
 # itself moves the address back to /
 [[redirects]]

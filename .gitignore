@@ -8,3 +8,6 @@
 node_modules/
 .claude/
 /assets/laptop/
+
+# the timeline recording, written by record-timeline.mjs
+/recordings/

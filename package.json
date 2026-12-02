@@ -4,8 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev": "npx live-server --entry-file=index.html --middleware=$PWD/dev-routes.js",
-    "predev": "node build.js"
+    "dev": "npx live-server --entry-file=index.html --middleware=$PWD/dev-routes.js --ignore=recordings",
+    "predev": "node build.js",
+    "record:timeline": "node record-timeline.mjs"
   },
   "repository": {
     "type": "git",
@@ -23,6 +24,7 @@
     "three": "0.180.0"
   },
   "devDependencies": {
-    "esbuild": "^0.28.2"
+    "esbuild": "^0.28.2",
+    "puppeteer-core": "^26.0.0"
   }
 }

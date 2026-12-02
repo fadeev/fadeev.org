@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Timeline · Denis Fadeev</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<!--
+  A hidden page, linked from nowhere: a 26-second reel of my work at ZetaChain
+  and Anuma, made to be recorded for a post on X (see record-timeline.mjs).
+  It plays on load at 1920×1080, scaled to fit any other window. R replays it,
+  space pauses it, ?t=12.5 holds that second, and ?record waits for the
+  recorder to step it.
+
+  The words, clips and pictures are listed at the top of timeline.js; the
+  layout and the motion are worked out there too, from a single time.
+-->
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  /* centred in the window, and scaled to fit it by timeline.js */
+  .frame {
+    --sf: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Inter, sans-serif;
+    --mono: "SF Mono", ui-monospace, Menlo, monospace;
+    position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; overflow: hidden;
+    background: #000; color: #f5f5f7; font-family: var(--sf);
+    -webkit-font-smoothing: antialiased;
+  }
+  .layer { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+  .layer > *, .tile > *, .phone > *, .photo > *, .screen > * { position: absolute; }
+  canvas.laptop { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+
+  /* Apple's type lockups, at the reel's scale: a semibold eyebrow a third the
+     size of the semibold headline under it, tracked in as the headline grows */
+  .label { font: 600 44px/1.2 var(--sf); color: #86868b; white-space: nowrap; }
+  .headline { font: 600 120px/1.04 var(--sf); letter-spacing: -0.015em; white-space: nowrap; }
+  .centered { left: 0; width: 1920px; text-align: center; }
+  .giant { left: 0; width: 1920px; text-align: center; font-weight: 600; line-height: 1; color: #2c2c2e; white-space: nowrap; }
+
+  .pill-bg, .highlight { height: 76px; border-radius: 38px; background: #1d1d1f; }
+  .highlight { background: #f5f5f7; }
+  .pill { height: 76px; display: flex; align-items: center; gap: 14px; padding: 0 34px 0 26px; font: 600 32px var(--sf); color: #d1d1d6; white-space: nowrap; }
+  .pill svg { width: 32px; height: 32px; flex: none; }
+
+  .statement { font: 600 150px/1 var(--sf); letter-spacing: -0.02em; }
+  .code { font: 400 60px var(--mono); color: #6e6e73; white-space: nowrap; }
+  .code span { color: transparent; }
+  .flying { font: 400 60px var(--mono); color: #f5f5f7; white-space: nowrap; transform-origin: 0 0; }
+  .flying.sans { font: 600 48px var(--sf); }
+
+  .tile { background: #1d1d1f; border-radius: 36px; }
+  .tile svg { left: 36px; top: 36px; width: 60px; height: 60px; color: #a1a1a6; }
+  .tile b { left: 36px; bottom: 30px; font: 600 48px var(--sf); white-space: nowrap; }
+
+  .photo { left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; }
+  .photo img {
+    /* the slide and the stage, low enough to leave the headline black to sit on;
+       the lights above and the audience below fade into the black, so the
+       scroll into Anuma has no edge, and the festival's watermark is cut off */
+    left: 0; top: 150px; width: 1920px; height: 1280px;
+    -webkit-mask-image: linear-gradient(transparent 15%, #000 30%, #000 61%, transparent 73%);
+            mask-image: linear-gradient(transparent 15%, #000 30%, #000 61%, transparent 73%);
+  }
+
+  .phone { left: 0; top: 0; width: 428px; height: 900px; transform-origin: 0 0; }
+  .phone img { left: 0; top: 0; width: 428px; height: 900px; }
+  .phone .screen { overflow: hidden; background: #000; }
+  .phone video { left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .island { background: #000; border-radius: 999px; }
+</style>
+</head>
+<body>
+<div class="frame" id="frame"></div>
+<script type="module" src="/assets/laptop/timeline.js"></script>
+</body>
+</html>

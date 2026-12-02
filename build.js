@@ -11,7 +11,7 @@ const { readFileSync, writeFileSync } = require("fs");
 
 // Bundle the browser modules into the published site; node_modules isn't a public asset.
 require("esbuild").buildSync({
-  entryPoints: { hardware: "devices/hardware.js", portfolio: "laptop-3d/portfolio.js", viewer: "laptop-3d/model.js" },
+  entryPoints: { hardware: "devices/hardware.js", portfolio: "laptop-3d/portfolio.js", viewer: "laptop-3d/model.js", timeline: "timeline.js" },
   outdir: "assets/laptop",
   bundle: true,
   splitting: true,
