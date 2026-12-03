@@ -27,7 +27,7 @@
     -webkit-font-smoothing: antialiased;
   }
   .layer { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
-  .layer > *, .tile > *, .phone > *, .photo > *, .screen > * { position: absolute; }
+  .layer > *, .tile > *, .phone > *, .screen > * { position: absolute; }
   canvas.laptop { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
 
   /* Apple's type lockups, at the reel's scale: a semibold eyebrow a third the
@@ -37,36 +37,62 @@
   .centered { left: 0; width: 1920px; text-align: center; }
   .giant { left: 0; width: 1920px; text-align: center; font-weight: 600; line-height: 1; color: #2c2c2e; white-space: nowrap; }
 
-  .pill-bg, .highlight { height: 76px; border-radius: 38px; background: #1d1d1f; }
-  .highlight { background: #f5f5f7; }
-  .pill { height: 76px; display: flex; align-items: center; gap: 14px; padding: 0 34px 0 26px; font: 600 32px var(--sf); color: #d1d1d6; white-space: nowrap; }
-  .pill svg { width: 32px; height: 32px; flex: none; }
+  /* Terminal, as the site draws its windows: sizes in ems of a macOS point, the
+     title bar 28pt and the traffic lights 12pt; its text larger than Terminal's
+     default, as the site's is, so it reads in the reel */
+  .term { width: 197em; height: 122.5em; font-size: 6.294px; display: flex; flex-direction: column; overflow: hidden;
+    border-radius: 3em; background: #1e1e1e; transform-origin: 50% 50%;
+    box-shadow: 0 0 0 .3em rgb(0 0 0 / .8), 0 6em 24em rgb(0 0 0 / .45); font-family: var(--sf); }
+  .term::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 .3em rgb(255 255 255 / .16); }
+  /* an editor window of the same kind, its syntax in the reel's own colours:
+     greys, and Terminal's cyan; --chrome takes everything but the declaration
+     down to nothing as the camera lands on it */
+  .win { --chrome: 1; width: 197em; height: 122.5em; font-size: 6.294px; display: flex; flex-direction: column; overflow: hidden;
+    border-radius: 3em; background: rgb(30 30 30 / var(--chrome)); transform-origin: 50% 50%;
+    box-shadow: 0 0 0 .3em rgb(0 0 0 / calc(.8 * var(--chrome))), 0 6em 24em rgb(0 0 0 / calc(.45 * var(--chrome))); font-family: var(--sf); }
+  .win::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 .3em rgb(255 255 255 / calc(.16 * var(--chrome))); }
+  .win .titlebar { opacity: var(--chrome); }
+  .win .src { flex: 1; padding: .6em 0 2em; font: 4.77em/1.5 var(--mono); color: #f0f0f0; white-space: pre; }
+  .win .row:not(.decl), .win .gutter { opacity: var(--chrome); }
+  .win .gutter { display: inline-block; width: 3ch; margin: 0 1.6ch 0 .8ch; text-align: right; color: #5a5a5f; }
+  .win .kw, .win .num { color: #33bbc8; } .win .str { color: #a3d9df; } .win .com { color: #818383; }
+  /* the declaration's own colours turn into the code line's grey */
+  .win .decl { color: color-mix(in srgb, #f0f0f0 calc(100% * var(--chrome)), #6e6e73); }
+  .win .decl .kw { color: color-mix(in srgb, #33bbc8 calc(100% * var(--chrome)), #6e6e73); }
+  .win .decl span:not(.kw):not(.gutter) { color: #f5f5f7; }
+  .term .titlebar, .win .titlebar { position: relative; flex: none; display: flex; align-items: center; justify-content: center; height: 7.5em; background: #2e2e2e; border-bottom: .3em solid #000; }
+  .term .lights, .win .lights { position: absolute; top: 50%; left: 2.4em; display: flex; gap: 2.1em; margin-top: -1.6em; }
+  .term .light, .win .light { width: 3.2em; height: 3.2em; border-radius: 50%; box-shadow: inset 0 0 0 .25em rgb(0 0 0 / .12); }
+  .term .close, .win .close { background: #ff5f57; } .term .minimize, .win .minimize { background: #febc2e; } .term .zoom, .win .zoom { background: #28c840; }
+  .term .title, .win .title { font-size: 3.5em; font-weight: 600; color: rgb(255 255 255 / .7); }
+  .term-body { flex: 1; padding: .6em 1em; font: 6em/1.165 var(--mono); color: #f0f0f0; white-space: pre; }
+  /* Terminal.app's default ANSI colours */
+  .term-body .dim { color: #818383; } .term-body .green { color: #25bc24; } .term-body .cyan { color: #33bbc8; } .term-body .bold { font-weight: 700; }
+  .term-body > div { min-height: 1.165em; }
+  .term-body .caret { display: inline-block; width: .6em; height: 1.165em; vertical-align: top; background: #bfbfbf; }
 
-  .statement { font: 600 150px/1 var(--sf); letter-spacing: -0.02em; }
+
   .code { font: 400 60px var(--mono); color: #6e6e73; white-space: nowrap; }
   .code span { color: transparent; }
+  .code span.lit { color: #f5f5f7; }
   .flying { font: 400 60px var(--mono); color: #f5f5f7; white-space: nowrap; transform-origin: 0 0; }
-  .flying.sans { font: 600 48px var(--sf); }
+  .flying.sans { font: 600 40px var(--sf); }
 
   .tile { background: #1d1d1f; border-radius: 36px; }
-  .tile svg { left: 36px; top: 36px; width: 60px; height: 60px; color: #a1a1a6; }
-  .tile b { left: 36px; bottom: 30px; font: 600 48px var(--sf); white-space: nowrap; }
+  .tile svg { left: 34px; top: 34px; width: 54px; height: 54px; color: #a1a1a6; }
+  .tile b { font: 600 40px/1.15 var(--sf); white-space: nowrap; }
+  .tile .text { left: 36px; right: 36px; bottom: 30px; }
+  .tile .text b { display: block; }
+  .tile .text i { display: block; margin-top: 6px; font: 500 24px/1.25 var(--sf); font-style: normal; color: #86868b; }
+  /* the bento's grid, faded out at the top and bottom of the frame as it scrolls */
+  .wall-clip { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 90px, #000 990px, transparent 1080px); mask-image: linear-gradient(to bottom, transparent 0, #000 90px, #000 990px, transparent 1080px); }
 
-  .photo { left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; }
-  .photo img {
-    /* the slide and the stage, low enough to leave the headline black to sit on;
-       the lights above and the audience below fade into the black, so the
-       scroll into Anuma has no edge, and the festival's watermark is cut off */
-    left: 0; top: 150px; width: 1920px; height: 1280px;
-    -webkit-mask-image: linear-gradient(transparent 15%, #000 30%, #000 61%, transparent 73%);
-            mask-image: linear-gradient(transparent 15%, #000 30%, #000 61%, transparent 73%);
-  }
+  .talk { left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
 
   .phone { left: 0; top: 0; width: 428px; height: 900px; transform-origin: 0 0; }
   .phone img { left: 0; top: 0; width: 428px; height: 900px; }
   .phone .screen { overflow: hidden; background: #000; }
   .phone video { left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
-  .island { background: #000; border-radius: 999px; }
 </style>
 </head>
 <body>

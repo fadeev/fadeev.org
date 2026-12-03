@@ -22,54 +22,68 @@ import {createMacBook, closedAngle} from './laptop-3d/macbook.js';
 const COPY = {
   // the products, shown for themselves: no job titles, no claims of who made what
   zetachain: {word: 'ZetaChain'},
-  cli: {
-    label: 'ZetaChain CLI',
-    headline: 'Up and running in three commands.',
-    // one for each command the terminal runs
-    pills: ['Start a universal app', 'Run every chain locally', 'Check balances'],
-  },
   examples: {
     // trimmed from the declaration in zeta-chain/example-contracts, examples/swap/contracts/Swap.sol
     code: ['contract ', 'Swap', ' is UniversalContract {'],
   },
   bento: {
     label: 'ZetaChain',
-    headline: 'Six apps to build on.',
-    // the six folders in zeta-chain/example-contracts/examples
-    tiles: {hello: 'Hello', call: 'Call', swap: 'Swap', messaging: 'Messaging', nft: 'NFT', token: 'Token'},
+    headline: 'Developer experience',
+    // [name, caption]: the six folders in zeta-chain/example-contracts/examples,
+    // then the rest of the work the site's ZetaChain page names, in its words
+    tiles: {
+      hello: ['Hello', 'Your first app'], call: ['Call', 'Cross-chain calls'], swap: ['Swap', 'Swaps across chains'],
+      messaging: ['Messaging', 'Between chains'], nft: ['NFT', 'Cross-chain NFTs'], token: ['Token', 'Cross-chain tokens'],
+      toolkit: ['Toolkit', 'TypeScript SDK'], localnet: ['Localnet', 'Every chain, locally'], cli: ['CLI', 'One command'],
+      docs: ['Docs', 'Guides to reference'], tutorials: ['Tutorials', 'Step by step'],
+      utoken: ['Universal Token', 'Standard contract'], chains: ['Every chain', 'EVM, Solana, Sui, Bitcoin, TON'],
+      screencasts: ['Screencasts', 'On YouTube'], workshops: ['Workshops', 'Hackathons'], talks: ['Talks', 'Conferences'],
+    },
   },
-  stage: {
-    label: 'Keynote at Web3 Festival, Hong Kong, 2024',
-    // the talk's own title, on the slide beside the speaker's name
-    headline: ['Bring Bitcoin to Web3.'],
-  },
-  anuma: {word: 'Anuma', label: 'Anuma', headline: 'Multiplayer AI for real life.'},
+  anuma: {word: 'Anuma', label: 'Anuma', headline: 'Multiplayer AI for real life'},
 };
 
 const DOCS = '/images/zetachain-docs-universal-app-2025-09.png';
-const PHOTO = '/images/web3-festival-hong-kong-2024-keynote.jpg';
+// moments from talks, cut together without words: one of the clips below, or
+// a photo and where to centre it, and how long it's on, in seconds of the reel
+const TALKS = [
+  {clip: 'festival', length: 9.9}, // Web3 Festival, Hong Kong, 2024: the hall, then the keynote's opening
+  {clip: 'fil', length: 1.9},      // FILBangalore, Bengaluru, 2023
+  {clip: 'dubai', length: 1.9},    // Restaking & Infra Day, Dubai, 2024
+  {clip: 'seoul', length: 1.9},    // ETHSeoul, 2024
+];
 // from: where in the clip it starts, in seconds, chosen so that while the fan
 // is open each one shows its own screen rather than the map they open on;
 // until: where it stops and holds, before the recording goes on to a loading screen
 const CLIPS = {
-  nearby: {src: '/images/anuma-nearby.mp4', from: 0, until: 8}, // the map, then Priya's profile: the centre phone
+  // the talks, from each conference's own recording, graded a little deeper
+  // and held on their last frame rather than looping. Job titles in the
+  // conferences' captions are patched out; their names and logos stay.
+  // The keynote's: seconds 6 to 16, the hall and then the camera on me, with
+  // the stage screen's live machine caption and the festival's corner logo
+  // patched out too
+  festival: {src: '/images/web3-festival-hong-kong-2024.mp4', from: 0, until: 9.96},
+  fil: {src: '/images/filbangalore-2023.mp4', from: 0, until: 1.96},                 // the stream, with its logos, 16 s in
+  dubai: {src: '/images/restaking-infra-day-dubai-2024.mp4', from: 0, until: 1.96},  // the stream on the talk's title slide
+  seoul: {src: '/images/eth-seoul-2024.mp4', from: 0, until: 2},                     // at the podium, 6 s into the talk
+  nearby: {src: '/images/anuma-nearby.mp4', from: 0, until: 4.5}, // the map, held before Priya's profile opens: the centre phone
   chat: {src: '/images/anuma-chat-flow.mp4', from: 23.3},     // a reply streaming in
   memory: {src: '/images/anuma-memory.mp4', from: 4.4},     // the memories board, past its blank frame
   dm: {src: '/images/anuma-dm.mp4', from: 18.3},              // a conversation, and its reactions
   profile: {src: '/images/anuma-profile.mp4', from: 2.3},     // a profile and its aura
 };
 
-// the terminal on the laptop, in the CLI's own formatting (zeta-chain/cli and
-// zeta-chain/toolkit), and site.js's localnet for the second command
-const PROMPT = 'fadeev@MacBook-Pro ~ % ';
-const SIGNER = '0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266'; // anvil's first account
+// the Terminal window, in the CLI's own formatting (zeta-chain/cli and
+// zeta-chain/toolkit), and site.js's localnet for the second command; each
+// command takes as long to type as it is long
+const PROMPT = '~ % ';  // just the folder, as a bare zsh prompt
 const TERMINAL = [
-  {command: 'npx zetachain new', at: 5.15, output: [
+  {command: 'npx zetachain new', at: 4.75, output: [
     [['green', '✔'], ['bold', ' Which example do you want to create?'], ['cyan', ' swap']],
     [],
     [['', 'Created swap']],
   ]},
-  {command: 'npx zetachain localnet start', at: 6.1, output: [
+  {command: 'npx zetachain localnet start', at: 6, output: [
     [['dim', '[LOCALNET] Starting anvil on port 8545 with args: -q']],
     [],
     // the chains it deploys to, as localnet heads each one's table of contracts
@@ -77,19 +91,8 @@ const TERMINAL = [
     [['bold', 'ZetaChain (31337)']],
     [['bold', 'BNB (98)']],
   ]},
-  {command: 'npx zetachain query balances', at: 7, output: [
-    [['green', '✔'], ['', ' Successfully fetched balances']],
-    [],
-    [['', `EVM: ${SIGNER}`]],
-    [],
-    [['', '┌─────────┬────────────┬─────────┬───────────┐']],
-    [['', '│ (index) │ Chain      │ Token   │ Amount    │']],
-    [['', '├─────────┼────────────┼─────────┼───────────┤']],
-    [['', "│ 0       │ 'ethereum' │ 'ETH'   │ '10000.0' │"]],
-    [['', "│ 1       │ 'bnb'      │ 'BNB'   │ '10000.0' │"]],
-    [['', '└─────────┴────────────┴─────────┴───────────┘']],
-  ]},
 ];
+const typingTime = (command) => command.length * .03;
 
 // ---------------------------------------------------------------- the clock
 //
@@ -97,20 +100,25 @@ const TERMINAL = [
 // shortens a stretch without retiming anything after it: each entry is
 // [from, to, new length], so a hold can be tuned here alone.
 
-const STORY = 26.65;
+// The story starts INTRO seconds before 0, with the lid shut in the dark while
+// ZetaChain comes up behind it, and ends with the lid shut in the dark again,
+// held, so the loop rests there rather than closing and opening at once
+const INTRO = 1.6;
+const STORY = 28.5;
 const PACING = [
   [.95, 2.4, .6],    // the docs before the push
   [3.4, 4.45, 1.1],  // the docs up close, and the pointer opening Terminal
-  [5.35, 8.65, 3.7], // the CLI, room for three commands and the last one's table
-  [12.25, 13.7, 1.4],// the six apps, all there
-  [13.7, 15.6, 2.3], // on stage
+  [4.45, 8.65, 3.6], // the two commands, and Swap.sol opening
+  [10.26, 10.38, 1.12], // contract Swap is UniversalContract, whole and still, before Swap lifts out
+  [12.25, 13.7, 4.5],// the bento, its grid scrolling
+  [13.7, 15.6, TALKS.reduce((sum, talk) => sum + talk.length, 0)], // on stage, the talks
   [17.7, 18.7, 1],   // the phone, before the fan
   [19.55, 21.9, 3],  // the fan
   [23.4, 25.3, 1.6], // the laptop and the phone together
 ];
-const pace = [[0, 0]];
+const pace = [[-INTRO, 0]];
 {
-  let shift = 0;
+  let shift = INTRO;
   for (const [a, b, length] of PACING) {
     pace.push([a, a + shift]);
     shift += length - (b - a);
@@ -204,19 +212,30 @@ function add(parent, className, style = '', text) {
 }
 
 const ICON = {
-  plus: '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
   hello: '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4"/>',
   call: '<path d="M7 17 17 7M9 7h8v8"/>',
   swap: '<path d="M4 8h15l-3.5-3.5M20 16H5l3.5 3.5"/>',
   messaging: '<path d="M4 5h16v11H9l-5 4z"/>',
   nft: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m21 16-5-5-8 8"/>',
   token: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/>',
+  toolkit: '<path d="M9 4C7 4 6 5 6 7v2c0 1.2-.8 2.4-2 3 1.2.6 2 1.8 2 3v2c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2c0 1.2.8 2.4 2 3-1.2.6-2 1.8-2 3v2c0 2-1 3-3 3"/>',
+  cli: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="m7 9 3 3-3 3M13 15h4"/>',
+  localnet: '<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/>',
+  docs: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
+  tutorials: '<path d="m3 9 9-4 9 4-9 4z"/><path d="M7 11v5c3 2 7 2 10 0v-5"/>',
+  utoken: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/>',
+  chains: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+  screencasts: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/>',
+  workshops: '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.5-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14c2.8.3 4.5 2.4 4.5 5"/>',
+  talks: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
 };
 const icon = (name) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[name]}</svg>`;
 
 // ---------------------------------------------------------------- the stage
 
 const frame = document.getElementById('frame');
+// hidden until the first frame is drawn, so nothing shows while the laptop and clips load
+frame.style.visibility = 'hidden';
 const layer = () => add(frame, 'layer');
 const words = layer();
 const bento = layer();
@@ -232,117 +251,144 @@ const cliPage = add(open, 'layer');
 const examplesPage = add(open, 'layer');
 
 // the words behind the devices
-// ZetaChain is lit while the lid is shut, the first frame and the last, and
-// dims behind the screen as the lid opens
+// ZetaChain comes up behind the shut lid before it opens, and dims behind the
+// screen as the lid opens; the end leaves the lid shut in the dark, as the reel began
 const zetachainWord = () => add(words, 'giant', 'top:350px;font-size:320px;letter-spacing:-10px', COPY.zetachain.word);
-const openingWords = [fade(zetachainWord(), 0, 2.5, 0, .3, 0), fade(zetachainWord(), 25.45, 99, .7, 0, 24)];
+const openingWords = [fade(zetachainWord(), -1.2, 2.5, .8, .3, 24)];
 fade(add(words, 'giant', 'top:250px;font-size:420px;letter-spacing:-12px', COPY.anuma.word), 16.9, 19, .6, .4, 24);
 
 
-// the CLI: the laptop centred under the headline, a row of pills under it, and
-// one highlight sliding along them; each command it lands on types itself
-const PILLS = 974;
-const pillBacks = COPY.cli.pills.map((_, k) => fade(add(cliPage, 'pill-bg', `top:${PILLS}px`), 5.15 + k * .07, 9.75, .6, 0, 16));
-const highlight = fade(add(cliPage, 'highlight', `top:${PILLS}px`), 5.1, 9.75, .2, 0, 0, 'plain');
-const pills = COPY.cli.pills.map((text, k) => {
-  const pill = add(cliPage, 'pill', `top:${PILLS}px`);
-  pill.innerHTML = icon('plus');
-  pill.append(text);
-  return fade(pill, 5.15 + k * .07, 9.75, .6, 0, 16);
-});
-// the highlight carries the pills again in dark, so each letter turns dark
-// exactly where the highlight covers it, as in a segmented control
-highlight.style.overflow = 'hidden';
-cliPage.append(highlight);
-const darkPills = COPY.cli.pills.map((text) => {
-  const pill = add(highlight, 'pill', 'position:absolute;top:0;color:#1d1d1f');
-  pill.innerHTML = icon('plus');
-  pill.append(text);
-  return pill;
-});
-label(add(cliPage, 'label centered', 'top:36px', COPY.cli.label), 4.95, 9.75, 0);
-byWord(add(cliPage, 'headline centered', 'top:92px;font-size:108px', COPY.cli.headline), 5.05, 9.75, .7, 0);
+// the CLI: a Terminal window, built as the site's own are, opens over the
+// docs on the click; it's laid out against the screen as it is at the close-up,
+// and moves with it
+const SCREEN_AT = {x: 960, y: 590, w: 1500};
+const term = add(cliPage, 'term', 'left:340px;top:214px');
+term.innerHTML = `<div class="titlebar"><div class="lights"><span class="light close"></span><span class="light minimize"></span><span class="light zoom"></span></div><span class="title">Terminal</span></div><div class="term-body"></div>`;
+const termBody = term.querySelector('.term-body');
+let termShown = '';
+
+// then Swap.sol, the app it made, in an editor window of the same kind; the
+// camera dives into its declaration, `contract Swap is`, and as everything
+// else in the window goes dark that line turns into the code line beneath it
+const editor = add(cliPage, 'win', 'left:340px;top:214px');
+editor.innerHTML = `<div class="titlebar"><div class="lights"><span class="light close"></span><span class="light minimize"></span><span class="light zoom"></span></div><span class="title">Swap.sol — swap</span></div><div class="src"></div>`;
+const DECLARATION = 8;  // the line of SWAP_SOL the camera dives into
+let editorSwap, editorBaseline;
+function fillEditor() {
+  const src = editor.querySelector('.src');
+  SWAP_SOL.slice(0, 16).forEach((source, i) => {
+    const row = add(src, i === DECLARATION ? 'row decl' : 'row');
+    row.append(Object.assign(document.createElement('span'), {className: 'gutter', textContent: i + 1}));
+    if (i === DECLARATION) {
+      editorBaseline = Object.assign(document.createElement('span'), {style: 'display:inline-block;width:0;height:0'});
+      editorSwap = Object.assign(document.createElement('span'), {textContent: 'Swap'});
+      row.append(editorBaseline, Object.assign(document.createElement('span'), {className: 'kw', textContent: 'contract'}), ' ', editorSwap, ' ', Object.assign(document.createElement('span'), {className: 'kw', textContent: 'is'}), ' ', Object.assign(document.createElement('span'), {textContent: 'UniversalContract'}), ' {');
+    } else {
+      for (const [text, kind] of tokenize(source)) row.append(Object.assign(document.createElement('span'), {className: kind, textContent: text}));
+    }
+  });
+}
 
 // the line of Swap.sol the camera dives into: as it lands, this takes over from
-// the editor's own `contract Swap is`, which it sits exactly on, and only once
-// the editor has gone does the rest of the declaration follow
+// the editor's own `contract Swap is UniversalContract {`, which it sits exactly on
 const code = add(examplesPage, 'code centered', 'top:620px');
-const [before, word, after] = COPY.examples.code;
+const [before, word] = COPY.examples.code;
 const baseline = Object.assign(document.createElement('span'), {style: 'display:inline-block;width:0;height:0'});
 const swapInCode = Object.assign(document.createElement('span'), {textContent: word});
-const restOfLine = Object.assign(document.createElement('i'), {textContent: after.replace(/^ is/, ''), style: 'font-style:normal'});
+// the base it is, lit like Swap, and the brace
+const restOfLine = Object.assign(document.createElement('i'), {style: 'font-style:normal'});
+restOfLine.append(' ', Object.assign(document.createElement('span'), {className: 'lit', textContent: 'UniversalContract'}), ' {');
 code.append(baseline, before, swapInCode, ' is', restOfLine);
-label(code, 9.65, 10.7);
+fade(code, 9.65, 10.7, .12, .25, 0, 'plain');
 
-// the six apps. Swap's tile is there first, alone, for the word to land in;
-// its landing sets the rest rippling out from it, nearest first
-label(add(bento, 'label', 'left:140px;top:90px', COPY.bento.label), 10.4, 14.8, 0);
-byWord(add(bento, 'headline', 'left:140px;top:146px', COPY.bento.headline), 10.45, 14.8, .7, 0);
-const column = (1640 - 100) / 6, row = 320;
-const cell = (c, r, columns, rows) => ({x: 140 + c * (column + 20), y: 340 + r * (row + 20), w: columns * column + (columns - 1) * 20, h: rows * row + (rows - 1) * 20});
-const SWAP_CELL = cell(4, 0, 2, 1);
+// the bento: the title on the left, and on the right a grid of the work, from
+// the top of the frame to the bottom. Swap's tile is there first, alone, for
+// the word to land in; then the title comes up where the code line was, the
+// rest of the grid ripples out from Swap, nearest first, and it all scrolls up
+label(add(bento, 'label', 'left:140px;top:388px', COPY.bento.label), 10.9, 14.8, 0);
+const bentoHeadline = add(bento, 'headline', 'left:140px;top:444px');
+bentoHeadline.innerHTML = COPY.bento.headline.replace(' ', '<br>');
+byWord(bentoHeadline, 10.95, 14.8, .7, 0);
+// the grid scrolls in a frame that fades it out at the top and bottom
+const wall = add(add(bento, 'layer wall-clip'), 'layer');
+// [name, column, row, columns wide, rows high], three columns across
+const GRID = [
+  ['toolkit', 0, 0, 1, 1], ['swap', 1, 0, 2, 1],
+  ['hello', 0, 1, 1, 1], ['call', 1, 1, 1, 1], ['messaging', 2, 1, 1, 1],
+  ['localnet', 0, 2, 2, 1], ['nft', 2, 2, 1, 1],
+  ['token', 0, 3, 1, 1], ['cli', 1, 3, 1, 1], ['docs', 2, 3, 1, 1],
+  ['utoken', 0, 4, 2, 1], ['tutorials', 2, 4, 1, 1],
+  ['chains', 0, 5, 2, 1], ['talks', 2, 5, 1, 1],
+  ['screencasts', 0, 6, 2, 1], ['workshops', 2, 6, 1, 1],
+];
+const column = (940 - 2 * 20) / 3, gridRow = 240;
+const cell = (c, r, w, h) => ({x: 840 + c * (column + 20), y: 100 + r * (gridRow + 20), w: w * column + (w - 1) * 20, h: h * gridRow + (h - 1) * 20});
+const SWAP_CELL = cell(1, 0, 2, 1);
 const ripple = ({x, y, w, h}) => x === SWAP_CELL.x && y === SWAP_CELL.y ? 10.4 : 11.1 + Math.hypot(x + w / 2 - (SWAP_CELL.x + SWAP_CELL.w / 2), y + h / 2 - (SWAP_CELL.y + SWAP_CELL.h / 2)) / 1400 * .55;
-let swapTile, swapLabel;
-for (const [name, c, r, columns, rows] of [
-  ['', 0, 0, 2, 2], ['hello', 2, 0, 1, 1], ['call', 3, 0, 1, 1], ['swap', 4, 0, 2, 1],
-  ['messaging', 2, 1, 2, 1], ['nft', 4, 1, 1, 1], ['token', 5, 1, 1, 1],
-]) {
-  const box = cell(c, r, columns, rows), at = ripple(box);
-  const tile = add(bento, 'tile', `left:${box.x}px;top:${box.y}px;width:${box.w}px;height:${box.h}px`);
-  if (name) {
-    tile.insertAdjacentHTML('beforeend', icon(name));
-    const name_ = document.createElement('b');
-    name_.textContent = COPY.bento.tiles[name];
-    tile.append(name_);
-    if (name === 'swap') [swapTile, swapLabel] = [tile, name_];
-  }
-  fade(tile, at, 14.8, name === 'swap' ? .4 : .6, 0, 0, name === 'swap' ? 'plain' : 'scale');
+let swapTile, swapLabel, swapCaption;
+for (const [name, c, r, w, h] of GRID) {
+  const box = cell(c, r, w, h);
+  const tile = add(wall, 'tile', `left:${box.x}px;top:${box.y}px;width:${box.w}px;height:${box.h}px`);
+  tile.insertAdjacentHTML('beforeend', icon(name));
+  const [title, caption] = COPY.bento.tiles[name];
+  // the name over its caption, which wraps when the tile is narrow
+  const name_ = Object.assign(document.createElement('b'), {textContent: title});
+  const caption_ = Object.assign(document.createElement('i'), {textContent: caption});
+  add(tile, 'text').append(name_, caption_);
+  if (name === 'swap') [swapTile, swapLabel, swapCaption] = [tile, name_, caption_];
+  fade(tile, ripple(box), 14.8, name === 'swap' ? .4 : .6, 0, 0, name === 'swap' ? 'plain' : 'scale');
 }
+// how far the grid has scrolled at t: from rest once the tiles are in, easing up
+// to 150 pixels a second over a second, timed in the reel's seconds so the
+// bento's hold doesn't slow it
+const scrolled = (t) => {
+  const s = Math.max(0, reel(t) - reel(11.55));
+  return 150 * (s < 1 ? s * s / 2 : s - .5);
+};
+// where an element sits within an ancestor, through the positioned boxes between
+const offsetIn = (element, ancestor) => {
+  let x = 0, y = 0;
+  for (let e = element; e && e !== ancestor; e = e.offsetParent) [x, y] = [x + e.offsetLeft, y + e.offsetTop];
+  return {x, y};
+};
+// the code's 60-pixel mono Swap shrinks to this size as it turns into the
+// tiles' 40-pixel label, where the two words are the same width
+const CODE_AS_LABEL = 52 * 40 / 48;
 const flyingCode = add(open, 'flying', '', word);
 const flyingLabel = add(open, 'flying sans', '', word);
 
-// on stage, its floor fading into the black Anuma comes up out of
-const photo = add(photoLayer, 'photo');
-const stageImage = Object.assign(new Image(), {alt: ''});
-photo.append(stageImage);
-
-// The screen beside the slide shows a live machine caption of the talk, which
-// garbles the name. It's retouched out here, for the reel only: its backdrop
-// is a vertical gradient, so each column is rebuilt from the pixels just above
-// and just below the caption.
-async function retouchedPhoto() {
-  const source = Object.assign(new Image(), {src: PHOTO});
-  await source.decode();
-  const canvas = Object.assign(document.createElement('canvas'), {width: source.naturalWidth, height: source.naturalHeight});
-  const g = canvas.getContext('2d');
-  g.drawImage(source, 0, 0);
-  const scale = source.naturalWidth / 1800;  // the caption's box, in the 1800-pixel original
-  const [x0, x1, y0, y1] = [0, 500, 541, 636].map((v) => Math.round(v * scale));
-  const pixels = g.getImageData(x0, y0, x1 - x0, y1 - y0);
-  const {data, width, height} = pixels;
-  for (let x = 0; x < width; x++) {
-    const top = x * 4, bottom = ((height - 1) * width + x) * 4;
-    for (let y = 1; y < height - 1; y++) {
-      const u = y / (height - 1), i = (y * width + x) * 4;
-      for (let c = 0; c < 3; c++) data[i + c] = data[top + c] + (data[bottom + c] - data[top + c]) * u;
-    }
-  }
-  g.putImageData(pixels, x0, y0);
-  // a little blur over the patch, so it has the photo's grain-free softness
-  g.save();
-  g.beginPath();
-  g.rect(x0, y0 + 2, x1 - x0, y1 - y0 - 4);
-  g.clip();
-  g.filter = 'blur(3px)';
-  g.drawImage(canvas, 0, 0);
-  g.restore();
-  stageImage.src = canvas.toDataURL('image/jpeg', .94);
-  await stageImage.decode();
+// clips play muted, inline, kept to the clock by syncClips
+const videos = {};
+function clipVideo(name, parent) {
+  const video = document.createElement('video');
+  Object.assign(video, {src: CLIPS[name].src, muted: true, playsInline: true, preload: 'auto', loop: true});
+  parent.append(video);
+  videos[name] = video;
+  return video;
 }
-label(add(photo, 'label', 'left:140px;top:104px', COPY.stage.label), 13.85, 99, 0);
-const stageHeadline = add(photo, 'headline', 'left:140px;top:160px');
-stageHeadline.innerHTML = COPY.stage.headline.join('<br>');
-byWord(stageHeadline, 13.95, 99, .7, 0);
+
+// on stage: a moment from each of a few talks, a cut on each beat; a clip
+// plays at its own speed from the cut, a photo drifts closer while it's on
+const STAGE = [13.7, 15.6];
+// each talk's stretch of the stage, in story time, in proportion to its length
+const talkSpans = TALKS.reduce((spans, {length}) => {
+  const from = spans.length ? spans.at(-1)[1] : 0;
+  return [...spans, [from, from + length]];
+}, []).map(([a, b], _, all) => [a, b].map((v) => STAGE[0] + (STAGE[1] - STAGE[0]) * v / all.at(-1)[1]));
+const talks = TALKS.map(({clip, photo, position}, i) => {
+  let talk;
+  if (clip) {
+    const [from, to] = talkSpans[i].map(reel);
+    Object.assign(CLIPS[clip], {at: from, shown: [from - .3, to + .1]});
+    talk = clipVideo(clip, photoLayer);
+  } else {
+    talk = Object.assign(new Image(), {src: photo, alt: ''});
+    talk.style.objectPosition = position;
+    photoLayer.append(talk);
+  }
+  talk.classList.add('talk');
+  return talk;
+});
 
 // Anuma, and the end
 label(add(captions, 'label centered', 'top:40px', COPY.anuma.label), 18.95, 22.2, .3);
@@ -356,24 +402,18 @@ const DIVE = {x: 960, y: 540, w: 4547, o: 1}, DIVE_GONE = {...DIVE, o: 0};
 // the laptop: where its screen's centre sits in the frame, and how wide the screen is
 const LAPTOP = [
   [0, {x: 960, y: 720, w: 700, o: 1}], [2.4, {x: 960, y: 720, w: 700, o: 1}],
-  [3.4, {x: 960, y: 590, w: 1500, o: 1}], [4.45, {x: 960, y: 591, w: 1525, o: 1}, 'linear'],
-  // the CLI; then Swap.sol, the app it just made, opens, and the camera dives
-  // into its declaration, landing where the code line takes over; the editor
-  // goes, leaving the line
-  [5.35, {x: 960, y: 560, w: 940, o: 1}], [8.65, {x: 960, y: 561, w: 950, o: 1}, 'linear'],
+  // close on the docs, and on Terminal over them; then Swap.sol, the app it
+  // just made, opens, and the camera dives into its declaration, landing where
+  // the code line takes over; the editor goes, leaving the line
+  [3.4, {x: 960, y: 590, w: 1500, o: 1}], [8.65, {x: 960, y: 593, w: 1575, o: 1}, 'linear'],
   [9.65, DIVE], [9.8, DIVE], [10, DIVE_GONE],
-  // up into the six apps' big tile
-  [11.64, {x: 407, y: 1070, w: 400, o: 0}], [11.65, {x: 407, y: 1070, w: 400, o: 1}],
-  [12.25, {x: 407, y: 670, w: 400, o: 1}, 'out'], [13.7, {x: 407, y: 670, w: 400, o: 1}], [13.71, {x: 407, y: 670, w: 400, o: 0}],
   // up from below the frame, behind the phone, for the end
   [22.39, {x: 880, y: 1500, w: 900, o: 0}], [22.4, {x: 880, y: 1500, w: 900, o: 1}], [23.4, {x: 880, y: 600, w: 900, o: 1}, 'out'],
   [25.3, {x: 875, y: 602, w: 930, o: 1}, 'linear'], [26, {x: 960, y: 720, w: 700, o: 1}],
 ];
 // when each beat's own layer is on screen: the CLI until its dive ends, the
 // six apps until the cut to the stage, the stage until the cut to Anuma
-const SHOWN = (t) => [[cliPage, 0, 9.75], [examplesPage, 9.5, 11.35], [bento, 10.1, 13.7], [photoLayer, 13.7, 15.6], [phones, 15.6, 99]];
-// the six apps' big tile, which the laptop rises inside
-const BIG_TILE = {x: 140, y: 340, w: 2 * (1640 - 100) / 6 + 20, h: 660};
+const SHOWN = (t) => [[cliPage, 3.4, 9.8], [examplesPage, 9.5, 11.35], [bento, 10.1, 13.7], [photoLayer, 13.7, 15.6], [phones, 15.6, 99]];
 
 // how far the lid is open, from shut (0) to upright (π/2)
 const lid = (t) => Math.PI / 2 * (t < .15 ? 0 : t < .95 ? smooth((t - .15) / .8) : t < 25.85 ? 1 : 1 - smooth(clamp((t - 25.85) / .65)));
@@ -459,78 +499,35 @@ function frameLaptop({x, y, w}) {
   camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
 }
 
-let docsImage, docsBehind;
-const COLOURS = {'': '#e5e5ea', bold: '#f5f5f7', dim: '#8e8e93', green: '#32d74b', cyan: '#64d2ff'};
+let docsImage;
 
 // in the docs' own pixels: the Build with the CLI card, where the pointer
 // clicks and the terminal opens out of, and the window it opens into
 const CARD = {x: 1025, y: 983, w: 589, h: 194, r: 16};
-const WINDOW = {x: 190, y: 220, w: 2500, h: 1420, r: 28};
-const ROWS = 11;
 
-let editorCanvas;
 function drawScreen(t) {
-  if (t >= 8.65 && t < 19.6) {
-    // Swap.sol takes over from Terminal as the camera starts to dive, and the
-    // rest of it goes dark around the line the camera lands on
-    const shown = clamp((t - 8.65) / .25), dark = t < 10.5 ? smooth(clamp((t - 9.4) / .25)) : 0;
-    const state = ['editor', shown.toFixed(2), dark.toFixed(2)].join();
-    if (state === drawnScreen) return;
-    if (!editorCanvas) {
-      editorCanvas = Object.assign(document.createElement('canvas'), {width: 2880, height: 1800});
-      drawEditor(editorCanvas.getContext('2d'));
-    }
-    const g = screen2d;
-    if (shown < 1) drawCli(g, 8.649, true);
-    drawnScreen = state;
-    g.globalAlpha = shown;
-    g.drawImage(editorCanvas, 0, 0);
-    g.globalAlpha = 1;
-    if (dark > 0) {
-      g.fillStyle = `rgba(0,0,0,${dark})`;
-      g.fillRect(0, 0, 2880, 1800);
-      drawSource(g, DECLARATION);
-    }
-    laptop.texture.needsUpdate = true;
-    return;
-  }
   drawCli(screen2d, t);
 }
 
-// the docs, the pointer and Terminal, as they are at t; unless forced, only
-// when something has changed since they were last drawn
-function drawCli(g, t, force) {
-  const cli = t < 8.65;
+// the docs and the pointer, as they are at t; only when something has changed
+// since they were last drawn
+function drawCli(g, t) {
+  const cli = t < 5;
   // the pointer comes to the card and clicks it, and Terminal opens
   const reach = inOut(clamp((t - 3.5) / .6));
   const pointer = cli ? clamp((t - 3.45) / .15) * (1 - clamp((t - 4.28) / .12)) : 0;
   const press = cli && t >= 4.12 && t < 4.32;
-  const opened = cli ? EASE.out(clamp((t - 4.25) / .18)) : 0;
-  const typed = TERMINAL.map(({command, at}) => Math.round(clamp((t - at) / .5) * command.length));
-  const printed = TERMINAL.map(({output, at}) => Math.max(0, Math.min(output.length, Math.floor((t - at - .58) / .04) + 1)));
-  const typing = TERMINAL.some(({at}) => t >= at && t < at + .5);
-  const caret = typing || t % .9 < .5;
-  const state = [pointer && reach.toFixed(3), pointer.toFixed(2), press, opened.toFixed(3), ...typed, ...printed, caret].join();
-  if (state === drawnScreen && !force) return;
+  const state = [pointer && reach.toFixed(3), pointer.toFixed(2), press].join();
+  if (state === drawnScreen) return;
   drawnScreen = state;
 
   g.drawImage(docsImage, 0, 0, 2880, 1800);
   if (press) roundRect(g, CARD, 'rgba(255,255,255,.1)');
-  if (opened > 0) {
-    if (!docsBehind) {
-      docsBehind = Object.assign(document.createElement('canvas'), {width: 2880, height: 1800});
-      const d = docsBehind.getContext('2d');
-      d.filter = 'blur(18px) brightness(.4)';
-      d.drawImage(docsImage, 0, 0, 2880, 1800);
-    }
-    g.globalAlpha = opened;
-    g.drawImage(docsBehind, 0, 0);
-    g.globalAlpha = 1;
-    drawTerminal(g, opened, typed, printed, caret);
-  }
   if (pointer > 0) {
     const x = lerp(2150, 1140, reach), y = lerp(1520, 1100, reach);
-    drawPointer(g, x, y, press ? .88 : 1, pointer);
+    // the arrow, until it's over the card, a link: then the hand
+    const overCard = x >= CARD.x && x <= CARD.x + CARD.w && y >= CARD.y && y <= CARD.y + CARD.h;
+    drawPointer(g, x, y, press ? .88 : 1, pointer, overCard);
   }
   laptop.texture.needsUpdate = true;
 }
@@ -548,145 +545,122 @@ function roundRect(g, {x, y, w, h, r}, fill, stroke) {
 }
 
 // macOS's arrow, its tip at x, y
-function drawPointer(g, x, y, scale, alpha) {
+// the Mac's pointers, each in its own 32-point drawing, at the arrow's size
+// and shadowed as the system shadows them: 2 points of blur, 1 down, at 45%.
+// The arrow is a black head and tail inside a white outline, (x, y) its tip
+const ARROW = {
+  outline: [[[8.2, 20.9], [8.2, 4.9], [19.8, 16.5], [13, 16.5], [12.6, 16.6]], [[17.3, 21.6], [13.7, 23.1], [9, 12], [12.7, 10.5]]],
+  fill: [[[9.2, 7.3], [9.2, 18.5], [12.2, 15.6], [12.6, 15.5], [17.4, 15.5]], [[11.03, 14.29], [12.88, 13.52], [15.97, 20.9], [14.13, 21.67]]],
+};
+// the pointing hand, as macOS 27 draws it over a link (HIServices'
+// cursors/macos27/pointinghand): a white hand in a black outline, with three
+// faint strokes for the fingers, its hotspot on the fingertip
+const HAND = {
+  hotspot: [12, 8],
+  outline: new Path2D('M21.473 14.342C21.077 14.342 20.771 14.467 20.54 14.676C20.348 13.675 19.712 13.069 18.744 13.069C18.265 13.069 17.877 13.251 17.61 13.547C17.298 12.816 16.686 12.392 15.842 12.392C15.405 12.392 15.044 12.534 14.768 12.762L14.088 8.792C13.859 7.462 13.068 7.049 12.207 7.014C10.785 6.968 9.879 7.989 10.109 9.365L11.448 17.537C11.111 17.153 10.778 16.809 10.384 16.463C9.524 15.718 8.492 15.489 7.678 16.165C6.841 16.842 6.806 17.92 7.448 18.86L9.237 21.452C11.347 24.502 13.343 26.509 16.748 26.509C20.888 26.509 23.526 23.63 23.526 18.424C23.526 15.385 22.631 14.342 21.473 14.342Z'),
+  fill: new Path2D('M22.471 18.333C22.471 16.315 22.104 15.352 21.427 15.352C21.049 15.352 20.842 15.627 20.785 16.097C20.751 16.372 20.602 16.578 20.281 16.578C20.017 16.578 19.856 16.407 19.799 16.097L19.593 14.95C19.501 14.445 19.226 14.078 18.721 14.078C17.976 14.078 17.884 14.629 17.953 15.145L18.033 15.776C18.079 16.097 17.907 16.361 17.551 16.349C17.288 16.337 17.116 16.177 17.058 15.867L16.806 14.365C16.703 13.769 16.439 13.402 15.877 13.402C15.315 13.402 15.029 13.769 15.029 14.308C15.029 14.388 15.04 14.48 15.052 14.572L15.212 15.649C15.258 15.982 15.063 16.246 14.719 16.234C14.455 16.223 14.283 16.051 14.226 15.741L13.079 9.09C12.953 8.356 12.609 8.07 12.116 8.047C11.393 8.024 11.05 8.597 11.164 9.297L12.747 19.067C12.815 19.502 12.575 19.766 12.242 19.755C12.07 19.755 11.944 19.675 11.795 19.491C10.992 18.493 10.316 17.759 9.65 17.186C9.134 16.728 8.676 16.658 8.32 16.945C7.942 17.243 7.919 17.748 8.297 18.298L10.086 20.913C12.059 23.78 13.641 25.477 16.737 25.477C20.441 25.477 22.471 23.069 22.471 18.333Z'),
+  fingers: new Path2D('M15.062 22.312L14.604 18.929C14.569 18.7 14.707 18.459 14.982 18.425C15.211 18.39 15.43 18.539 15.464 18.78L15.912 22.186C15.934 22.427 15.819 22.645 15.579 22.679C15.316 22.713 15.098 22.564 15.062 22.312ZM17.047 22.14L17.013 18.619C17.001 18.367 17.173 18.184 17.437 18.184C17.678 18.172 17.873 18.367 17.873 18.619L17.919 22.151C17.919 22.404 17.735 22.575 17.494 22.575C17.23 22.587 17.059 22.392 17.047 22.14ZM19.053 22.151L19.42 18.734C19.443 18.493 19.638 18.333 19.902 18.367C20.154 18.39 20.303 18.608 20.269 18.86L19.902 22.254C19.879 22.507 19.695 22.667 19.42 22.633C19.145 22.598 19.019 22.369 19.053 22.151Z'),
+};
+function drawPointer(g, x, y, scale, alpha, hand) {
+  // each shape wound the same way, so where two overlap they fill as one
+  const shapes = (polygons) => {
+    g.beginPath();
+    for (const points of polygons) {
+      const area = points.reduce((sum, [ax, ay], i) => {
+        const [bx, by] = points[(i + 1) % points.length];
+        return sum + ax * by - bx * ay;
+      }, 0);
+      (area < 0 ? [...points].reverse() : points).forEach(([px, py], i) => i ? g.lineTo(px, py) : g.moveTo(px, py));
+      g.closePath();
+    }
+  };
+  const k = 4.1 * scale;
   g.save();
   g.globalAlpha = alpha;
   g.translate(x, y);
-  g.scale(4.4 * scale, 4.4 * scale);
-  g.beginPath();
-  g.moveTo(0, 0);
-  g.lineTo(0, 17);
-  g.lineTo(4, 13.2);
-  g.lineTo(6.8, 19.6);
-  g.lineTo(9.6, 18.4);
-  g.lineTo(6.9, 12.2);
-  g.lineTo(12.2, 12.2);
-  g.closePath();
-  g.fillStyle = '#fff';
-  g.strokeStyle = '#000';
-  g.lineWidth = 1.1;
-  g.lineJoin = 'round';
+  g.scale(k, k);
+  // canvas shadows ignore the transform, so they're scaled here
   g.shadowColor = 'rgba(0,0,0,.45)';
-  g.shadowBlur = 6;
-  g.shadowOffsetY = 1.5;
-  g.fill();
-  g.shadowColor = 'transparent';
-  g.stroke();
+  g.shadowBlur = 2 * k;
+  g.shadowOffsetY = k;
+  if (hand) {
+    g.translate(-HAND.hotspot[0], -HAND.hotspot[1]);
+    g.fillStyle = '#000';
+    g.fill(HAND.outline);
+    g.shadowColor = 'transparent';
+    g.fillStyle = '#fff';
+    g.fill(HAND.fill);
+    g.globalAlpha = alpha * .18;
+    g.fillStyle = '#000';
+    g.fill(HAND.fingers);
+  } else {
+    g.translate(-8.2, -4.9);
+    shapes(ARROW.outline);
+    g.fillStyle = '#fff';
+    g.fill();
+    g.shadowColor = 'transparent';
+    shapes(ARROW.fill);
+    g.fillStyle = '#000';
+    g.fill();
+  }
   g.restore();
 }
 
-// a Terminal window, opening as macOS opens one, a quick swell into place; it
-// keeps the last ROWS lines, as a terminal scrolls
-function drawTerminal(g, opened, typed, printed, caret) {
-  const swell = lerp(.94, 1, opened);
-  const box = {x: WINDOW.x + WINDOW.w * (1 - swell) / 2, y: WINDOW.y + WINDOW.h * (1 - swell) / 2, w: WINDOW.w * swell, h: WINDOW.h * swell, r: WINDOW.r};
-  g.save();
-  g.globalAlpha = opened;
-  g.save();
-  g.shadowColor = 'rgba(0,0,0,.6)';
-  g.shadowBlur = 80;
-  g.shadowOffsetY = 24;
-  roundRect(g, box, '#1c1c1e');
-  g.restore();
-  roundRect(g, box, 'transparent', 'rgba(255,255,255,.14)');
-  const bar = 96 * box.h / WINDOW.h;
-  ['#ff5f57', '#febc2e', '#28c840'].forEach((colour, i) => {
-    g.fillStyle = colour;
-    g.beginPath();
-    g.arc(box.x + (52 + i * 50) * box.w / WINDOW.w, box.y + bar / 2, 15 * box.h / WINDOW.h, 0, 7);
-    g.fill();
-  });
-  g.restore();
-  const words = opened;
-  if (opened < 1) return;
+// Swap.sol's window, as of t: it opens once Terminal has closed, swelling in
+// the same way; then, as the camera lands on the declaration, the rest of the
+// window goes dark and the declaration greys into the code line's colours
+function drawEditor(t) {
+  const opened = EASE.out(clamp((t - 7.9) / .25)), dark = smooth(clamp((t - 9.35) / .25));
+  editor.style.opacity = opened * (1 - clamp((t - 9.7) / .1));
+  editor.style.transform = `scale(${lerp(.95, 1, opened)})`;
+  editor.style.setProperty('--chrome', (1 - dark).toFixed(3));
+}
 
+// Terminal, as of t: it opens as macOS opens a window, a quick swell into
+// place, and closes the same way; each prompt waits for the command before it
+function drawTerminal(t) {
+  const opened = EASE.out(clamp((t - 4.25) / .25)), closed = EASE.in(clamp((t - 7.6) / .2));
+  term.style.opacity = opened * (1 - closed);
+  term.style.transform = `scale(${lerp(.95, 1, opened) * lerp(1, .97, closed)})`;
+  const typed = TERMINAL.map(({command, at}) => Math.round(clamp((t - at) / typingTime(command)) * command.length));
+  const printed = TERMINAL.map(({command, output, at}) => Math.max(0, Math.min(output.length, Math.floor((t - at - typingTime(command) - .08) / .04) + 1)));
+  const typing = TERMINAL.some(({command, at}) => t >= at && t < at + typingTime(command));
+  const caret = typing || t % .9 < .5;
+  const state = [...typed, ...printed, caret].join();
+  if (state === termShown) return;
+  termShown = state;
   const lines = [];
   TERMINAL.forEach(({command, output}, k) => {
-    // each prompt waits for the command before it to finish
     if (k > 0 && printed[k - 1] < TERMINAL[k - 1].output.length) return;
-    lines.push([['bold', PROMPT], ['', command.slice(0, typed[k])]]);
+    lines.push([['', PROMPT + command.slice(0, typed[k])]]);
     lines.push(...output.slice(0, printed[k]));
   });
-  const last = lines.at(-1)?.[0]?.[1] === PROMPT;
-  g.globalAlpha = words;
-  g.font = `76px ${MONO}`;
-  lines.slice(-ROWS).forEach((parts, row, shown) => {
-    let x = WINDOW.x + 72;
-    const y = WINDOW.y + 225 + row * 106;
-    for (const [style, text] of parts) {
-      g.fillStyle = COLOURS[style] ?? COLOURS[''];
-      g.fillText(text, x, y);
-      x += g.measureText(text).width;
-    }
-    if (last && caret && row === shown.length - 1) {
-      g.fillStyle = 'rgba(229,229,234,.75)';
-      g.fillRect(x + 4, y - 61, 44, 80);
-    }
-  });
-  g.globalAlpha = 1;
+  if (!lines.length || printed.at(-1) === TERMINAL.at(-1).output.length) lines.push([['', PROMPT]]);
+  termBody.replaceChildren(...lines.map((parts, i) => {
+    const line = document.createElement('div');
+    for (const [style, text] of parts) line.append(Object.assign(document.createElement('span'), {className: style, textContent: text}));
+    if (i === lines.length - 1 && caret) line.append(Object.assign(document.createElement('span'), {className: 'caret'}));
+    return line;
+  }));
 }
 
-// the editor: Swap.sol, in the same monospace as the code line it hands over to
-const MONO = '"SF Mono", ui-monospace, Menlo, monospace';
-const EDITOR = {font: `38px ${MONO}`, x: 690, y: 160, line: 56};
-const DECLARATION = 8;  // `contract Swap is`, the line the camera dives into
-function drawEditor(g) {
-  g.fillStyle = '#1e1e1e';
-  g.fillRect(0, 0, 2880, 1800);
-  g.fillStyle = '#181818';
-  g.fillRect(0, 0, 520, 1800);
-  g.fillStyle = '#252526';
-  g.fillRect(520, 0, 2360, 90);
-  g.fillStyle = '#1e1e1e';
-  g.fillRect(520, 0, 330, 90);
-  g.font = EDITOR.font;
-  g.fillStyle = '#e5e5ea';
-  g.fillText('Swap.sol', 560, 58);
-  const files = ['swap', '  contracts', '    Swap.sol', '  scripts', '  test', '  foundry.toml', '  package.json', '  README.md'];
-  files.forEach((file, i) => {
-    if (i === 2) {
-      g.fillStyle = '#37373d';
-      g.fillRect(0, 130 + i * 58 - 42, 520, 58);
-    }
-    g.fillStyle = i === 2 ? '#ffffff' : '#a1a1a6';
-    g.fillText(file, 40, 130 + i * 58);
-  });
-  SWAP_SOL.forEach((_, i) => {
-    g.fillStyle = '#5a5a5f';
-    g.textAlign = 'right';
-    g.fillText(String(i + 1), 640, EDITOR.y + i * EDITOR.line);
-    g.textAlign = 'left';
-    drawSource(g, i);
-  });
-}
-// one line of Swap.sol, coloured
-function drawSource(g, i) {
-  const source = SWAP_SOL[i];
-  g.font = EDITOR.font;
-  let x = EDITOR.x;
-  const tokens = source.startsWith('//') ? [[source, '#6a9955']] : tokenize(source);
-  for (const [text, colour] of tokens) {
-    g.fillStyle = colour;
-    g.fillText(text, x, EDITOR.y + i * EDITOR.line);
-    x += g.measureText(text).width;
-  }
-}
-
-// Solidity, coloured as a dark editor would: keywords, strings, numbers
+// Solidity, split into keywords, strings, numbers and comments, each a class
 function tokenize(source) {
+  if (source.startsWith('//')) return [[source, 'com']];
   const tokens = [];
   let last = 0;
   for (const match of source.matchAll(/"[^"]*"|\b(pragma|solidity|import|from|contract|is|address|uint256|error|event|bytes|indexed|function|external|initializer|constructor|bool|memory|if|revert|struct|public)\b|\b\d[\d.]*\b/g)) {
-    if (match.index > last) tokens.push([source.slice(last, match.index), '#d4d4d4']);
+    if (match.index > last) tokens.push([source.slice(last, match.index), '']);
     const text = match[0];
-    tokens.push([text, text.startsWith('"') ? '#ce9178' : /^\d/.test(text) ? '#b5cea8' : '#c586c0']);
+    tokens.push([text, text.startsWith('"') ? 'str' : /^\d/.test(text) ? 'num' : 'kw']);
     last = match.index + text.length;
   }
-  if (last < source.length) tokens.push([source.slice(last), '#d4d4d4']);
+  if (last < source.length) tokens.push([source.slice(last), '']);
   return tokens;
 }
 
-// the top of examples/swap/contracts/Swap.sol in zeta-chain/example-contracts
+// the top of examples/swap/contracts/Swap.sol in zeta-chain/example-contracts,
+// its declaration on one line and down to the one base the reel is about
 const SWAP_SOL = [
   '// SPDX-License-Identifier: MIT',
   'pragma solidity 0.8.26;',
@@ -696,12 +670,7 @@ const SWAP_SOL = [
   'import {BytesHelperLib} from "@zetachain/toolkit/contracts/BytesHelperLib.sol";',
   'import "@uniswap/v2-periphery/contracts/interfaces/IUniswapV2Router02.sol";',
   '',
-  'contract Swap is',
-  '    UniversalContract,',
-  '    Initializable,',
-  '    UUPSUpgradeable,',
-  '    OwnableUpgradeable',
-  '{',
+  'contract Swap is UniversalContract {',
   '    address public uniswapRouter;',
   '    uint256 public gasLimit;',
   '',
@@ -722,7 +691,9 @@ const SWAP_SOL = [
 
 // ---------------------------------------------------------------- the phones
 
-// the site's iPhone, drawn once with its screen dark; the clips play on top
+// the site's iPhone, drawn once exactly as devices/hardware.js draws it on the
+// site, its screen dark; the clips play on top, as the site's do, each with
+// its own Dynamic Island in the recording
 async function drawPhone() {
   const W = 1070, H = 2250;
   try {
@@ -734,7 +705,7 @@ async function drawPhone() {
     const studio = new RoomEnvironment();
     const pmrem = new T.PMREMGenerator(renderer);
     scene.environment = pmrem.fromScene(studio, .04).texture;
-    scene.environmentIntensity = 1;
+    scene.environmentIntensity = .85;
     studio.dispose();
     pmrem.dispose();
     const keyLight = new T.DirectionalLight(0xffffff, 1.3);
@@ -748,7 +719,7 @@ async function drawPhone() {
     model.traverse((mesh) => {
       if (mesh.material?.name !== 'COLOUR_Black_Screen') return;
       panel = new T.Box3().setFromObject(mesh, true);
-      mesh.material = new T.MeshBasicMaterial({color: 0x000000});
+      mesh.material = new T.MeshBasicMaterial({color: 0x060607});
     });
     if (!panel) throw new Error('the iPhone has no screen');
     const visibleHeight = Math.max(size.y, size.x * 900 / 428) * 1.003;
@@ -773,14 +744,6 @@ async function drawPhone() {
   }
 }
 
-const videos = {};
-function clipVideo(name, parent) {
-  const video = document.createElement('video');
-  Object.assign(video, {src: CLIPS[name].src, muted: true, playsInline: true, preload: 'auto', loop: true});
-  parent.append(video);
-  videos[name] = video;
-}
-
 const devices = [];
 async function setUpPhones() {
   const {url, screen} = await drawPhone();
@@ -789,9 +752,6 @@ async function setUpPhones() {
     phone.append(Object.assign(new Image(), {src: url, alt: ''}));
     const glass = add(phone, 'screen', `left:${screen.x * 428}px;top:${screen.y * 900}px;width:${screen.w * 428}px;height:${screen.h * 900}px;border-radius:${screen.w * 428 * 59 / 402}px`);
     clipVideo(clip, glass);
-    // the Dynamic Island, at its place on a 402 × 874 point screen
-    const w = screen.w * 428, h = screen.h * 900;
-    add(glass, 'island', `left:${w * 138 / 402}px;top:${h * 11 / 874}px;width:${w * 126 / 402}px;height:${h * 37 / 874}px`);
     return phone;
   };
   // back to front: the outer phones, the inner ones, the centre one
@@ -808,13 +768,15 @@ async function setUpPhones() {
   );
 }
 
-// where each clip should be at reel time t; they play at their own speed
+// where each clip should be at reel time t; they play at their own speed from
+// `at`, the phones' from the start of Anuma
 const ANUMA = reel(15.6);
+const clipStart = (name) => CLIPS[name].at ?? ANUMA;
 const clipTime = (name, t) => {
   const video = videos[name];
   const length = video.duration || 1;
   const {from, until = Infinity} = CLIPS[name];
-  return Math.min(until, from + Math.max(0, t - ANUMA)) % length;
+  return Math.min(until, from + Math.max(0, t - clipStart(name))) % length;
 };
 
 // ---------------------------------------------------------------- a frame
@@ -822,10 +784,8 @@ const clipTime = (name, t) => {
 function render(t) {
   // the laptop
   const l = key(LAPTOP, t);
-  laptopCanvas.style.opacity = l.o;
-  // inside the six apps' big tile, the laptop shows only within it
-  const {x: bx, y: by, w: bw, h: bh} = BIG_TILE;
-  laptopCanvas.style.clipPath = t >= 11.1 && t < 13.71 ? `inset(${by}px ${1920 - bx - bw}px ${1080 - by - bh}px ${bx}px round 36px)` : '';
+  // the screen behind the window goes first, so nothing shows through the window as it goes dark
+  laptopCanvas.style.opacity = l.o * (t >= 9.15 && t < 11 ? 1 - smooth(clamp((t - 9.15) / .22)) : 1);
   if (laptop.ready && l.o > 0) {
     laptop.hinge.rotation.x = closedAngle - lid(t);
     // the screen wakes as the lid comes up, as on the site
@@ -849,53 +809,46 @@ function render(t) {
 
   for (const f of fades) shown(f, t);
 
-  // the pills in a centred row; the highlight glides along it, fitting each one's width
-  const widths = pills.map((pill) => pill.offsetWidth);
-  const lefts = [];
-  widths.reduce((x, width) => (lefts.push(x), x + width + 16), (1920 - widths.reduce((a, b) => a + b) - 16 * (widths.length - 1)) / 2);
-  pills.forEach((pill, k) => pill.style.left = lefts[k] + 'px');
-  pillBacks.forEach((back, k) => Object.assign(back.style, {left: lefts[k] + 'px', width: widths[k] + 'px'}));
-  const at = inOut(clamp((t - 5.75) / .3)) + inOut(clamp((t - 6.65) / .3));
-  const k = Math.floor(at), next = Math.min(k + 1, widths.length - 1);
-  const highlightLeft = lerp(lefts[k], lefts[next], at - k);
-  highlight.style.width = lerp(widths[k], widths[next], at - k) + 'px';
-  highlight.style.left = highlightLeft + 'px';
-  darkPills.forEach((pill, i) => pill.style.left = lefts[i] - highlightLeft + 'px');
+  drawTerminal(t);
+  drawEditor(t);
+  // the bento's grid scrolls up once its tiles are in
+  wall.style.transform = `translateY(${-scrolled(t).toFixed(2)}px)`;
 
   // Swap lifts out of the code and lands in its tile, turning from code into a label
   const from = {x: code.offsetLeft + swapInCode.offsetLeft, y: code.offsetTop + swapInCode.offsetTop};
-  const to = {x: swapTile.offsetLeft + swapLabel.offsetLeft, y: swapTile.offsetTop + swapLabel.offsetTop};
-  // the rest of the declaration follows once the editor has gone
-  restOfLine.style.opacity = clamp((t - 9.95) / .3);
+  const to = offsetIn(swapLabel, frame);
   if (t < 9.65 || t >= 11.25) {
     flyingCode.style.opacity = flyingLabel.style.opacity = 0;
   } else if (t < 10.45) {
     // part of the code line until it lifts out
-    flyingCode.style.opacity = clamp((t - 9.65) / .3);
+    flyingCode.style.opacity = clamp((t - 9.65) / .12);
     flyingCode.style.transform = `translate(${from.x}px,${from.y}px)`;
     flyingLabel.style.opacity = 0;
   } else {
     const u = inOut(clamp((t - 10.45) / .8)), x = lerp(from.x, to.x, u), y = lerp(from.y, to.y, u) - Math.sin(Math.PI * u) * 150, c = clamp((u - .3) / .4);
     flyingCode.style.opacity = 1 - c;
     flyingLabel.style.opacity = c;
-    flyingCode.style.transform = `translate(${x}px,${y}px) scale(${lerp(1, 52 / 60, u)})`;
-    flyingLabel.style.transform = `translate(${x}px,${y}px) scale(${lerp(60 / 52, 1, u)})`;
+    flyingCode.style.transform = `translate(${x}px,${y}px) scale(${lerp(1, CODE_AS_LABEL / 60, u)})`;
+    flyingLabel.style.transform = `translate(${x}px,${y}px) scale(${lerp(60 / CODE_AS_LABEL, 1, u)})`;
   }
   swapLabel.style.opacity = t >= 11.25 ? 1 : 0;
+  // and its caption comes up once it has landed
+  swapCaption.style.opacity = clamp((t - 11.3) / .3);
 
-  // the stage drifts closer while it's on screen, so the photo isn't a still
-  stageImage.style.transform = `scale(${1 + .06 * clamp((t - 13.7) / 1.9)})`;
+  // the talks, one a beat; the photos drift closer while they're on
+  talks.forEach((talk, i) => {
+    const [from, to] = talkSpans[i], u = (t - from) / (to - from);
+    talk.style.visibility = u >= 0 && u < 1 ? '' : 'hidden';
+    if (talk instanceof HTMLImageElement) talk.style.transform = `scale(${1 + .045 * clamp(u)})`;
+  });
 
   // the opening word, lit while the lid is shut
   const shut = 1 - lid(t) / (Math.PI / 2);
   openingWords.forEach((word) => word.style.color = `rgb(${[44, 44, 46].map((v, i) => Math.round(v + ([245, 245, 247][i] - v) * shut))})`);
 
-  // the CLI's headline and pills go with the laptop as the camera dives in
-  if (t >= 8.65 && t < 9.75) {
-    const start = key(LAPTOP, 8.65);
-    cliPage.style.transformOrigin = `${start.x}px ${start.y}px`;
-    cliPage.style.transform = `translate(${l.x - start.x}px,${l.y - start.y}px) scale(${l.w / start.w})`;
-  } else cliPage.style.transform = '';
+  // Terminal moves with the screen it's on
+  cliPage.style.transformOrigin = `${SCREEN_AT.x}px ${SCREEN_AT.y}px`;
+  cliPage.style.transform = `translate(${l.x - SCREEN_AT.x}px,${l.y - SCREEN_AT.y}px) scale(${l.w / SCREEN_AT.w})`;
 
   // each beat's layer, while it's on
   for (const [element, from, to] of SHOWN(t)) element.style.visibility = t >= from && t < to ? '' : 'hidden';
@@ -905,13 +858,14 @@ function render(t) {
 async function syncClips(t, exact) {
   const waits = [];
   for (const [name, video] of Object.entries(videos)) {
-    const visible = t >= ANUMA - .3 && t < reel(26.2) + .1;
-    if (!visible) {
+    const [from, to] = CLIPS[name].shown ?? [ANUMA - .3, reel(26.2) + .1];
+    if (t < from || t >= to) {
       if (!video.paused) video.pause();
       continue;
     }
+    // held on its first frame until it starts, and on its last once it stops
     const target = clipTime(name, t);
-    const held = target >= (CLIPS[name].until ?? Infinity);
+    const held = t < clipStart(name) || target >= (CLIPS[name].until ?? Infinity);
     if (exact || held) {
       if (!video.paused) video.pause();
       if (Math.abs(video.currentTime - target) > .001) {
@@ -941,16 +895,15 @@ function fit() {
 addEventListener('resize', fit);
 fit();
 
-// Where the dive into Swap.sol has to land for the editor's `contract Swap is`
-// to sit exactly on the code line: the editor's 38px text drawn at the code
-// line's 60px, its Swap on the code line's Swap, baseline on baseline.
+// Where the dive into Swap.sol has to land for the window's `contract Swap is`
+// to sit exactly on the code line: grown to the code line's size, its Swap on
+// the code line's Swap, baseline on baseline. The window is laid out against
+// the screen at SCREEN_AT and grows with it, so the screen is placed to match.
 function aimDive() {
-  if (!laptop.ready) return;
-  screen2d.font = EDITOR.font;
-  const swap = {x: EDITOR.x + screen2d.measureText('contract ').width, y: EDITOR.y + DECLARATION * EDITOR.line};
-  const k = 60 / 38, across = k, down = k * laptop.aspect * 2880 / 1800;
+  const k = 60 / parseFloat(getComputedStyle(editor.querySelector('.src')).fontSize);
+  const from = {x: editor.offsetLeft + editorSwap.offsetLeft, y: editor.offsetTop + editorBaseline.offsetTop};
   const target = {x: code.offsetLeft + swapInCode.offsetLeft, y: code.offsetTop + baseline.offsetTop};
-  Object.assign(DIVE, {x: target.x - (swap.x - 1440) * across, y: target.y - (swap.y - 900) * down, w: 2880 * k});
+  Object.assign(DIVE, {x: target.x - (from.x - SCREEN_AT.x) * k, y: target.y - (from.y - SCREEN_AT.y) * k, w: SCREEN_AT.w * k});
   Object.assign(DIVE_GONE, DIVE, {o: 0});
 }
 
@@ -959,7 +912,6 @@ const ready = (async () => {
   docsImage.src = DOCS;
   await Promise.all([
     docsImage.decode(),
-    retouchedPhoto(),
     document.fonts.ready,
     setUpLaptop().catch((error) => console.warn('No laptop.', error)),
     setUpPhones(),
@@ -969,6 +921,7 @@ const ready = (async () => {
     video.addEventListener('loadeddata', resolve, {once: true});
     video.addEventListener('error', resolve, {once: true});
   })));
+  fillEditor();
   aimDive();
 })();
 
@@ -998,7 +951,9 @@ function tick(now) {
 }
 
 ready.then(() => {
-  if (recording) return render(story(time));
+  render(story(time));
+  frame.style.visibility = '';
+  if (recording) return;
   playing = hold == null;
   requestAnimationFrame(tick);
 });

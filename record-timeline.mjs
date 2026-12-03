@@ -15,6 +15,7 @@
  *   --fps 30           another frame rate
  *   --scale 2          draw at 2× and scale down, for smoother edges (slower)
  *   --at 3,7.5         only stills at those seconds, as recordings/at-3.png…
+ *   --query bento=six  extra page parameters, such as which bento to use
  *
  * Needs Google Chrome and ffmpeg (brew install ffmpeg). CHROME=/path/to/chrome
  * points it at another Chrome.
@@ -84,7 +85,7 @@ try {
   page.on("console", (message) => message.type() === "warning" || message.type() === "error" ? console.warn(message.text()) : null);
   await page.setViewport({ width: 1920, height: 1080, deviceScaleFactor: scale });
   // the clips keep a connection open, so the page is ready when it says so, not when the network is quiet
-  await page.goto(`http://127.0.0.1:${port}/timeline?record`, { waitUntil: "load" });
+  await page.goto(`http://127.0.0.1:${port}/timeline?record${typeof args.query === "string" ? `&${args.query}` : ""}`, { waitUntil: "load" });
   await page.evaluate(() => window.timeline.ready);
   const { duration, poster } = await page.evaluate(() => ({ duration: window.timeline.duration, poster: window.timeline.poster }));
 
