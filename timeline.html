@@ -52,7 +52,8 @@
     box-shadow: 0 0 0 .3em rgb(0 0 0 / calc(.8 * var(--chrome))), 0 6em 24em rgb(0 0 0 / calc(.45 * var(--chrome))); font-family: var(--sf); }
   .win::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 .3em rgb(255 255 255 / calc(.16 * var(--chrome))); }
   .win .titlebar { opacity: var(--chrome); }
-  .win .src { flex: 1; padding: .6em 0 2em; font: 4.77em/1.5 var(--mono); color: #f0f0f0; white-space: pre; }
+  /* the same size of type as Terminal's, which it opens in place of */
+  .win .src { flex: 1; padding: .6em 0 2em; font: 6em/1.5 var(--mono); color: #f0f0f0; white-space: pre; }
   .win .row:not(.decl), .win .gutter { opacity: var(--chrome); }
   .win .gutter { display: inline-block; width: 3ch; margin: 0 1.6ch 0 .8ch; text-align: right; color: #5a5a5f; }
   .win .kw, .win .num { color: #33bbc8; } .win .str { color: #a3d9df; } .win .com { color: #818383; }
@@ -84,10 +85,16 @@
   .tile .text { left: 36px; right: 36px; bottom: 30px; }
   .tile .text b { display: block; }
   .tile .text i { display: block; margin-top: 6px; font: 500 24px/1.25 var(--sf); font-style: normal; color: #86868b; }
-  /* the bento's grid, faded out at the top and bottom of the frame as it scrolls */
-  .wall-clip { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 90px, #000 990px, transparent 1080px); mask-image: linear-gradient(to bottom, transparent 0, #000 90px, #000 990px, transparent 1080px); }
 
   .talk { left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+  /* the first talk, as the bento's Talks card before it opens out */
+  .talk-card { overflow: hidden; background: #1d1d1f; }
+  .talk-card > * { position: absolute; }
+  .talk-card video { left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+  .talk-card .text { left: 36px; right: 36px; bottom: 30px; z-index: 1; text-shadow: 0 1px 12px rgb(0 0 0 / .5); }
+  .talk-card .text b { display: block; font: 600 40px/1.15 var(--sf); white-space: nowrap; }
+  .talk-card .text i { display: block; margin-top: 6px; font: 500 24px/1.25 var(--sf); font-style: normal; color: rgb(245 245 247 / .75); }
+  .talk-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(0 0 0 / .55), transparent 55%); opacity: var(--scrim, 1); }
 
   .phone { left: 0; top: 0; width: 428px; height: 900px; transform-origin: 0 0; }
   .phone img { left: 0; top: 0; width: 428px; height: 900px; }

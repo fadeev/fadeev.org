@@ -3,7 +3,8 @@
  *
  *   npm run record:timeline
  *
- * writes recordings/timeline.mp4 (1920×1080, 60 fps, H.264, yuv420p) and
+ * writes recordings/timeline.mp4 (1920×1080, 60 fps, H.264 High, BT.709 4:2:0,
+ * no sound: what X takes as it is) and
  * recordings/poster.png (the fan of Anuma screens, for the cover). It bundles
  * the page and serves the site itself, so the dev server needn't be running.
  *
@@ -102,9 +103,13 @@ try {
     const ffmpeg = spawn("ffmpeg", [
       "-y", "-loglevel", "error",
       "-f", "image2pipe", "-framerate", String(fps), "-i", "-",
-      ...(scale !== 1 ? ["-vf", "scale=1920:1080:flags=lanczos"] : []),
-      "-c:v", "libx264", "-profile:v", "high", "-preset", "slow", "-crf", "16",
-      "-pix_fmt", "yuv420p", "-r", String(fps), "-movflags", "+faststart",
+      // as X asks for it: H.264 High, 4:2:0, closed GOPs, a keyframe every two
+      // seconds, moov first; the frames turned to YUV as HD video is (BT.709)
+      // and tagged so, or players read the colours slightly off
+      "-vf", "scale=1920:1080:flags=lanczos:out_color_matrix=bt709:out_range=tv,format=yuv420p," +
+        "setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv",
+      "-c:v", "libx264", "-profile:v", "high", "-level:v", "4.2", "-preset", "slow", "-crf", "16",
+      "-g", String(fps * 2), "-r", String(fps), "-movflags", "+faststart",
       video,
     ], { stdio: ["pipe", "inherit", "inherit"] });
     const finished = once(ffmpeg, "close");

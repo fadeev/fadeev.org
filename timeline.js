@@ -20,7 +20,8 @@ import {createMacBook, closedAngle} from './laptop-3d/macbook.js';
 // ---------------------------------------------------------------- the words
 
 const COPY = {
-  // the products, shown for themselves: no job titles, no claims of who made what
+  // the products, shown for themselves: no job titles, no claims of who made what;
+  // the site's address under the last scene is the only thing that points back
   zetachain: {word: 'ZetaChain'},
   examples: {
     // trimmed from the declaration in zeta-chain/example-contracts, examples/swap/contracts/Swap.sol
@@ -41,13 +42,17 @@ const COPY = {
     },
   },
   anuma: {word: 'Anuma', label: 'Anuma', headline: 'Multiplayer AI for real life'},
+  end: {address: 'fadeev.org'},
 };
 
 const DOCS = '/images/zetachain-docs-universal-app-2025-09.png';
 // moments from talks, cut together without words: one of the clips below, or
 // a photo and where to centre it, and how long it's on, in seconds of the reel
 const TALKS = [
-  {clip: 'festival', length: 9.9}, // Web3 Festival, Hong Kong, 2024: the hall, then the keynote's opening
+  // Web3 Festival, Hong Kong, 2024: the hall, then the keynote's opening. It
+  // starts as the bento's Talks card, playing for TALK_CARD.preroll seconds
+  // before it opens out to the frame, so it's on full screen for that much less
+  {clip: 'festival', length: 4.9, card: true},
   {clip: 'fil', length: 1.9},      // FILBangalore, Bengaluru, 2023
   {clip: 'dubai', length: 1.9},    // Restaking & Infra Day, Dubai, 2024
   {clip: 'seoul', length: 1.9},    // ETHSeoul, 2024
@@ -56,16 +61,20 @@ const TALKS = [
 // is open each one shows its own screen rather than the map they open on;
 // until: where it stops and holds, before the recording goes on to a loading screen
 const CLIPS = {
+  // on the laptop's screen, over the docs: me talking, the face cam from
+  // Getting Started with ZetaChain on ZetaChain's YouTube, 8.5 s in; it plays
+  // from as the lid opens until the laptop goes (set with the screen)
+  facecam: {src: '/images/zetachain-docs-facecam-2025-09.mp4', from: 0, until: 8.96},
   // the talks, from each conference's own recording, graded a little deeper
   // and held on their last frame rather than looping. Job titles in the
   // conferences' captions are patched out; their names and logos stay.
-  // The keynote's: seconds 6 to 16, the hall and then the camera on me, with
+  // The keynote's: seconds 6 to 13, the hall and then the camera on me, with
   // the stage screen's live machine caption and the festival's corner logo
   // patched out too
-  festival: {src: '/images/web3-festival-hong-kong-2024.mp4', from: 0, until: 9.96},
+  festival: {src: '/images/web3-festival-hong-kong-2024.mp4', from: 0, until: 6.96},
   fil: {src: '/images/filbangalore-2023.mp4', from: 0, until: 1.96},                 // the stream, with its logos, 16 s in
   dubai: {src: '/images/restaking-infra-day-dubai-2024.mp4', from: 0, until: 1.96},  // the stream on the talk's title slide
-  seoul: {src: '/images/eth-seoul-2024.mp4', from: 0, until: 2},                     // at the podium, 6 s into the talk
+  seoul: {src: '/images/eth-seoul-2024.mp4', from: 0, until: 4.24},                  // at the podium, 6 s into the talk, and on into Anuma's letters
   nearby: {src: '/images/anuma-nearby.mp4', from: 0, until: 4.5}, // the map, held before Priya's profile opens: the centre phone
   chat: {src: '/images/anuma-chat-flow.mp4', from: 23.3},     // a reply streaming in
   memory: {src: '/images/anuma-memory.mp4', from: 4.4},     // the memories board, past its blank frame
@@ -105,16 +114,19 @@ const typingTime = (command) => command.length * .03;
 // held, so the loop rests there rather than closing and opening at once
 const INTRO = 1.6;
 const STORY = 28.5;
+// the bridge from the talks to the fan, in seconds of the reel; see drawBridge
+const BRIDGE = 3.9;
 const PACING = [
   [.95, 2.4, .6],    // the docs before the push
-  [3.4, 4.45, 1.1],  // the docs up close, and the pointer opening Terminal
+  [3.2, 3.45, 1.25], // the docs up close, settling, while I talk over them
+  [3.45, 4.45, 1.048],// the pointer opening Terminal
   [4.45, 8.65, 3.6], // the two commands, and Swap.sol opening
   [10.26, 10.38, 1.12], // contract Swap is UniversalContract, whole and still, before Swap lifts out
   [12.25, 13.7, 4.5],// the bento, its grid scrolling
   [13.7, 15.6, TALKS.reduce((sum, talk) => sum + talk.length, 0)], // on stage, the talks
-  [17.7, 18.7, 1],   // the phone, before the fan
+  [15.6, 18.7, BRIDGE], // from the talks to Anuma: into Anuma's letters, then the phone
   [19.55, 21.9, 3],  // the fan
-  [23.4, 25.3, 1.6], // the laptop and the phone together
+  [23.4, 25.3, 3], // the laptop and the phone together, the address under them, long enough to read
 ];
 const pace = [[-INTRO, 0]];
 {
@@ -245,6 +257,12 @@ frame.append(laptopCanvas);
 const phones = layer();
 const open = layer();
 const photoLayer = layer();
+// clips that are only drawn into something else, such as the laptop's screen
+const offstage = add(frame, 'layer', 'visibility:hidden');
+// the last talk inside Anuma's letters, drawn here; see drawBridge
+const bridgeCanvas = Object.assign(document.createElement('canvas'), {className: 'laptop', width: 1920, height: 1080});
+frame.append(bridgeCanvas);
+const bridge2d = bridgeCanvas.getContext('2d');
 const captions = layer();
 // the CLI and the example contracts each fill a page of the reel; see PAGES below
 const cliPage = add(open, 'layer');
@@ -255,7 +273,10 @@ const examplesPage = add(open, 'layer');
 // screen as the lid opens; the end leaves the lid shut in the dark, as the reel began
 const zetachainWord = () => add(words, 'giant', 'top:350px;font-size:320px;letter-spacing:-10px', COPY.zetachain.word);
 const openingWords = [fade(zetachainWord(), -1.2, 2.5, .8, .3, 24)];
-fade(add(words, 'giant', 'top:250px;font-size:420px;letter-spacing:-12px', COPY.anuma.word), 16.9, 19, .6, .4, 24);
+// Anuma: the last talk shrinks into its letters, which light up as this, and it
+// dims behind the phone as it rises, as ZetaChain does behind the lid (the times
+// are set below, with the bridge)
+const anumaWord = add(words, 'giant', 'top:250px;font-size:420px;letter-spacing:-12px', COPY.anuma.word);
 
 
 // the CLI: a Terminal window, built as the site's own are, opens over the
@@ -309,26 +330,31 @@ label(add(bento, 'label', 'left:140px;top:388px', COPY.bento.label), 10.9, 14.8,
 const bentoHeadline = add(bento, 'headline', 'left:140px;top:444px');
 bentoHeadline.innerHTML = COPY.bento.headline.replace(' ', '<br>');
 byWord(bentoHeadline, 10.95, 14.8, .7, 0);
-// the grid scrolls in a frame that fades it out at the top and bottom
-const wall = add(add(bento, 'layer wall-clip'), 'layer');
-// [name, column, row, columns wide, rows high], three columns across
+// the grid, cut by the frame's edges, as part of something larger
+const wall = add(bento, 'layer');
+// [name, column, row, columns wide, rows high], three columns across; the
+// blank tiles above the top row are cut by the frame's top, as if the grid
+// went on above it
 const GRID = [
+  ['', 0, -1, 2, 1], ['', 2, -1, 1, 1],
   ['toolkit', 0, 0, 1, 1], ['swap', 1, 0, 2, 1],
   ['hello', 0, 1, 1, 1], ['call', 1, 1, 1, 1], ['messaging', 2, 1, 1, 1],
   ['localnet', 0, 2, 2, 1], ['nft', 2, 2, 1, 1],
   ['token', 0, 3, 1, 1], ['cli', 1, 3, 1, 1], ['docs', 2, 3, 1, 1],
-  ['utoken', 0, 4, 2, 1], ['tutorials', 2, 4, 1, 1],
-  ['chains', 0, 5, 2, 1], ['talks', 2, 5, 1, 1],
-  ['screencasts', 0, 6, 2, 1], ['workshops', 2, 6, 1, 1],
+  ['talks', 0, 4, 2, 1], ['tutorials', 2, 4, 1, 1],
+  ['utoken', 0, 5, 2, 1], ['workshops', 2, 5, 1, 1],
+  ['chains', 0, 6, 2, 1], ['screencasts', 2, 6, 1, 1],
 ];
 const column = (940 - 2 * 20) / 3, gridRow = 240;
 const cell = (c, r, w, h) => ({x: 840 + c * (column + 20), y: 100 + r * (gridRow + 20), w: w * column + (w - 1) * 20, h: h * gridRow + (h - 1) * 20});
 const SWAP_CELL = cell(1, 0, 2, 1);
 const ripple = ({x, y, w, h}) => x === SWAP_CELL.x && y === SWAP_CELL.y ? 10.4 : 11.1 + Math.hypot(x + w / 2 - (SWAP_CELL.x + SWAP_CELL.w / 2), y + h / 2 - (SWAP_CELL.y + SWAP_CELL.h / 2)) / 1400 * .55;
-let swapTile, swapLabel, swapCaption;
+let swapTile, swapLabel, swapCaption, talksTile;
 for (const [name, c, r, w, h] of GRID) {
   const box = cell(c, r, w, h);
   const tile = add(wall, 'tile', `left:${box.x}px;top:${box.y}px;width:${box.w}px;height:${box.h}px`);
+  fade(tile, ripple(box), 14.8, name === 'swap' ? .4 : .6, 0, 0, name === 'swap' ? 'plain' : 'scale');
+  if (!name) continue;
   tile.insertAdjacentHTML('beforeend', icon(name));
   const [title, caption] = COPY.bento.tiles[name];
   // the name over its caption, which wraps when the tile is narrow
@@ -336,7 +362,7 @@ for (const [name, c, r, w, h] of GRID) {
   const caption_ = Object.assign(document.createElement('i'), {textContent: caption});
   add(tile, 'text').append(name_, caption_);
   if (name === 'swap') [swapTile, swapLabel, swapCaption] = [tile, name_, caption_];
-  fade(tile, ripple(box), 14.8, name === 'swap' ? .4 : .6, 0, 0, name === 'swap' ? 'plain' : 'scale');
+  if (name === 'talks') talksTile = {box, at: ripple(box)};
 }
 // how far the grid has scrolled at t: from rest once the tiles are in, easing up
 // to 150 pixels a second over a second, timed in the reel's seconds so the
@@ -370,16 +396,40 @@ function clipVideo(name, parent) {
 // on stage: a moment from each of a few talks, a cut on each beat; a clip
 // plays at its own speed from the cut, a photo drifts closer while it's on
 const STAGE = [13.7, 15.6];
+// story time r seconds of the reel into the bridge, which runs from the end of
+// the talks to the fan at 18.7: the last talk shrinks into Anuma's letters (0 to
+// 1.5), which light up (to 2.1) and hand over to the word itself; the phone
+// rises in front of it (2.5 to 3.5)
+const bridge = (r) => STAGE[1] + r * (18.7 - STAGE[1]) / BRIDGE;
+fade(anumaWord, bridge(2.1), 19, 0, .4, 0);
 // each talk's stretch of the stage, in story time, in proportion to its length
 const talkSpans = TALKS.reduce((spans, {length}) => {
   const from = spans.length ? spans.at(-1)[1] : 0;
   return [...spans, [from, from + length]];
 }, []).map(([a, b], _, all) => [a, b].map((v) => STAGE[0] + (STAGE[1] - STAGE[0]) * v / all.at(-1)[1]));
-const talks = TALKS.map(({clip, photo, position}, i) => {
+// The first talk begins as the bento's Talks tile: a card over it, held on the
+// clip's first frame as the grid scrolls, playing for the last `preroll`
+// seconds of the bento, and in its last `open` seconds opening out to the
+// frame, its corners straightening, as the bento fades behind it
+const TALK_CARD = {preroll: 2, open: .9, radius: 36};
+let talkCard = null;
+const talks = TALKS.map(({clip, photo, position, card}, i) => {
   let talk;
   if (clip) {
-    const [from, to] = talkSpans[i].map(reel);
-    Object.assign(CLIPS[clip], {at: from, shown: [from - .3, to + .1]});
+    // the last one plays on inside Anuma's letters, through the bridge
+    const [from, to] = [talkSpans[i][0], i === TALKS.length - 1 ? bridge(2.1) : talkSpans[i][1]].map(reel);
+    const start = card ? from - TALK_CARD.preroll : from;
+    Object.assign(CLIPS[clip], {at: start, shown: [card ? reel(talksTile.at) - .3 : from - .3, to + .1]});
+    if (card) {
+      talk = talkCard = add(photoLayer, 'talk-card');
+      clipVideo(clip, talk);
+      // its name over the picture, as the tile had it
+      const text = add(talk, 'text');
+      const [title, caption] = COPY.bento.tiles.talks;
+      text.append(Object.assign(document.createElement('b'), {textContent: title}), Object.assign(document.createElement('i'), {textContent: caption}));
+      fade(talk, talksTile.at, 99, .6, 0, 0, 'scale');
+      return talk;
+    }
     talk = clipVideo(clip, photoLayer);
   } else {
     talk = Object.assign(new Image(), {src: photo, alt: ''});
@@ -393,6 +443,9 @@ const talks = TALKS.map(({clip, photo, position}, i) => {
 // Anuma, and the end
 label(add(captions, 'label centered', 'top:40px', COPY.anuma.label), 18.95, 22.2, .3);
 byWord(add(captions, 'headline centered', 'top:104px', COPY.anuma.headline), 19, 22.2, .7, .3);
+// the address, under the laptop and the phone once they've landed; it goes as
+// they leave, so the lid closes in the dark, as the reel began
+label(add(captions, 'label centered', 'top:958px', COPY.end.address), 23.1, 25.65, .35);
 
 // ---------------------------------------------------------------- the motion
 
@@ -407,28 +460,28 @@ const LAPTOP = [
   // the code line takes over; the editor goes, leaving the line
   [3.4, {x: 960, y: 590, w: 1500, o: 1}], [8.65, {x: 960, y: 593, w: 1575, o: 1}, 'linear'],
   [9.65, DIVE], [9.8, DIVE], [10, DIVE_GONE],
-  // up from below the frame, behind the phone, for the end
-  [22.39, {x: 880, y: 1500, w: 900, o: 0}], [22.4, {x: 880, y: 1500, w: 900, o: 1}], [23.4, {x: 880, y: 600, w: 900, o: 1}, 'out'],
-  [25.3, {x: 875, y: 602, w: 930, o: 1}, 'linear'], [26, {x: 960, y: 720, w: 700, o: 1}],
+  // up from below the frame, behind the phone, for the end, high enough to
+  // leave the address room under them
+  [22.39, {x: 880, y: 1500, w: 900, o: 0}], [22.4, {x: 880, y: 1500, w: 900, o: 1}], [23.4, {x: 880, y: 540, w: 900, o: 1}, 'out'],
+  [25.3, {x: 875, y: 542, w: 930, o: 1}, 'linear'], [26, {x: 960, y: 720, w: 700, o: 1}],
 ];
 // when each beat's own layer is on screen: the CLI until its dive ends, the
 // six apps until the cut to the stage, the stage until the cut to Anuma
-const SHOWN = (t) => [[cliPage, 3.4, 9.8], [examplesPage, 9.5, 11.35], [bento, 10.1, 13.7], [photoLayer, 13.7, 15.6], [phones, 15.6, 99]];
+const SHOWN = (t) => [[cliPage, 3.4, 9.8], [examplesPage, 9.5, 11.35], [bento, 10.1, 13.7], [photoLayer, talksTile.at, 15.6], [phones, 15.6, 99]];
 
 // how far the lid is open, from shut (0) to upright (π/2)
 const lid = (t) => Math.PI / 2 * (t < .15 ? 0 : t < .95 ? smooth((t - .15) / .8) : t < 25.85 ? 1 : 1 - smooth(clamp((t - 25.85) / .65)));
 
-// the phones: centre and height. The reel cuts to the top of the centre one,
-// as close as its 540-pixel clip stays sharp, and the camera pulls back from
-// it; it's placed by its screen's top, so that edge moves steadily through the
-// pull-back. closeUp and screenTop are set once the phone is drawn.
-let closeUp = 4400, screenTop = .0244;
+// the phones: centre and height. The centre one rises from below the frame in
+// front of Anuma; it's placed by its screen's top. screenTop is set once the
+// phone is drawn.
+let screenTop = .0244;
 const byTop = (x, y, h, o) => ({x, top: y - h * (.5 - screenTop), h, o});
 const centrePhone = () => [
-  [0, {x: 960, top: 40, h: closeUp, o: 1}], [15.8, {x: 960, top: 40, h: closeUp, o: 1}],
-  [17.3, byTop(960, 640, 680, 1)],
-  [22.4, byTop(960, 640, 680, 1)], [23.4, byTop(1400, 689, 560, 1)],
-  [25.3, byTop(1412, 695, 578, 1), 'linear'], [25.85, byTop(2300, 695, 578, 1), 'in'], [25.86, byTop(2300, 695, 578, 0)],
+  [0, byTop(960, 1600, 680, 1)], [bridge(2.5), byTop(960, 1600, 680, 1)],
+  [bridge(3.5), byTop(960, 640, 680, 1), 'out'],
+  [22.4, byTop(960, 640, 680, 1)], [23.4, byTop(1400, 629, 560, 1)],
+  [25.3, byTop(1412, 635, 578, 1), 'linear'], [25.85, byTop(2300, 635, 578, 1), 'in'], [25.86, byTop(2300, 635, 578, 0)],
 ];
 // out from behind the centre phone, and back
 const fanned = (x0, x1, h, a, b, c, d, hidden) => [
@@ -501,9 +554,23 @@ function frameLaptop({x, y, w}) {
 
 let docsImage;
 
+// Over the docs, me talking in the corner, as the screencast had the face cam,
+// set just below the cards, clear of the page's words and its Docs Bot bubble
+const FACECAM = {x: 2200, y: 1200, size: 520, r: 99};
+clipVideo('facecam', offstage);
+Object.assign(CLIPS.facecam, {at: reel(.15), shown: [0, reel(9.4) + .1]});
 // in the docs' own pixels: the Build with the CLI card, where the pointer
-// clicks and the terminal opens out of, and the window it opens into
+// clicks and the terminal opens out of
 const CARD = {x: 1025, y: 983, w: 589, h: 194, r: 16};
+// when the pointer comes over the card, where the face cam closes
+const POINTER_FROM = {x: 2150, y: 1520}, POINTER_TO = {x: 1140, y: 1100};
+const pointerAt = (t) => {
+  const reach = inOut(clamp((t - 3.5) / .6));
+  return {x: lerp(POINTER_FROM.x, POINTER_TO.x, reach), y: lerp(POINTER_FROM.y, POINTER_TO.y, reach)};
+};
+const overCard = ({x, y}) => x >= CARD.x && x <= CARD.x + CARD.w && y >= CARD.y && y <= CARD.y + CARD.h;
+let HOVER = 3.5;
+while (HOVER < 4.1 && !overCard(pointerAt(HOVER))) HOVER += .001;
 
 function drawScreen(t) {
   drawCli(screen2d, t);
@@ -517,17 +584,32 @@ function drawCli(g, t) {
   const reach = inOut(clamp((t - 3.5) / .6));
   const pointer = cli ? clamp((t - 3.45) / .15) * (1 - clamp((t - 4.28) / .12)) : 0;
   const press = cli && t >= 4.12 && t < 4.32;
-  const state = [pointer && reach.toFixed(3), pointer.toFixed(2), press].join();
+  // the face cam plays on for as long as it shows
+  const cam = videos.facecam, playing = cam.readyState >= 2 && t < 9.4;
+  // the face cam closes as the pointer comes over the card, so Terminal opens over the page
+  const closed = smooth(clamp((t - HOVER) / .25));
+  const state = [pointer && reach.toFixed(3), pointer.toFixed(2), press, playing && closed < 1 && cam.currentTime.toFixed(3), closed.toFixed(3)].join();
   if (state === drawnScreen) return;
   drawnScreen = state;
 
   g.drawImage(docsImage, 0, 0, 2880, 1800);
+  // me, in the face cam, shrinking a little as it fades when the pointer comes
+  if (cam.readyState >= 2 && closed < 1) {
+    const scale = 1 - .12 * closed, size = FACECAM.size * scale;
+    const x = FACECAM.x + (FACECAM.size - size) / 2, y = FACECAM.y + (FACECAM.size - size) / 2;
+    g.save();
+    g.beginPath();
+    g.roundRect(x, y, size, size, FACECAM.r * scale);
+    g.clip();
+    g.globalAlpha = 1 - closed;
+    g.drawImage(cam, x, y, size, size);
+    g.restore();
+  }
   if (press) roundRect(g, CARD, 'rgba(255,255,255,.1)');
   if (pointer > 0) {
-    const x = lerp(2150, 1140, reach), y = lerp(1520, 1100, reach);
+    const {x, y} = pointerAt(t);
     // the arrow, until it's over the card, a link: then the hand
-    const overCard = x >= CARD.x && x <= CARD.x + CARD.w && y >= CARD.y && y <= CARD.y + CARD.h;
-    drawPointer(g, x, y, press ? .88 : 1, pointer, overCard);
+    drawPointer(g, x, y, press ? .88 : 1, pointer, overCard({x, y}));
   }
   laptop.texture.needsUpdate = true;
 }
@@ -757,7 +839,6 @@ async function setUpPhones() {
   // back to front: the outer phones, the inner ones, the centre one
   const dm = makePhone('dm'), profile = makePhone('profile');
   const chat = makePhone('chat'), memory = makePhone('memory'), nearby = makePhone('nearby');
-  closeUp = 760 / (428 / 900 * screen.w);
   screenTop = screen.y;
   devices.push(
     [nearby, centrePhone(), 428, 900],
@@ -770,7 +851,9 @@ async function setUpPhones() {
 
 // where each clip should be at reel time t; they play at their own speed from
 // `at`, the phones' from the start of Anuma
-const ANUMA = reel(15.6);
+// the phones' clips' clock, set so that when the fan opens each clip is where
+// it was tuned to be, 3.1 seconds in
+const ANUMA = reel(18.7) - 3.1;
 const clipStart = (name) => CLIPS[name].at ?? ANUMA;
 const clipTime = (name, t) => {
   const video = videos[name];
@@ -838,6 +921,7 @@ function render(t) {
   // the talks, one a beat; the photos drift closer while they're on
   talks.forEach((talk, i) => {
     const [from, to] = talkSpans[i], u = (t - from) / (to - from);
+    if (talk === talkCard) return drawTalkCard(t, to);
     talk.style.visibility = u >= 0 && u < 1 ? '' : 'hidden';
     if (talk instanceof HTMLImageElement) talk.style.transform = `scale(${1 + .045 * clamp(u)})`;
   });
@@ -845,6 +929,10 @@ function render(t) {
   // the opening word, lit while the lid is shut
   const shut = 1 - lid(t) / (Math.PI / 2);
   openingWords.forEach((word) => word.style.color = `rgb(${[44, 44, 46].map((v, i) => Math.round(v + ([245, 245, 247][i] - v) * shut))})`);
+  // and Anuma, lit until the phone rises in front of it
+  const lit = 1 - smooth(clamp((t - bridge(2.5)) / (bridge(3.5) - bridge(2.5))));
+  anumaWord.style.color = `rgb(${[44, 44, 46].map((v, i) => Math.round(v + ([245, 245, 247][i] - v) * lit))})`;
+  drawBridge(t);
 
   // Terminal moves with the screen it's on
   cliPage.style.transformOrigin = `${SCREEN_AT.x}px ${SCREEN_AT.y}px`;
@@ -852,6 +940,115 @@ function render(t) {
 
   // each beat's layer, while it's on
   for (const [element, from, to] of SHOWN(t)) element.style.visibility = t >= from && t < to ? '' : 'hidden';
+}
+
+// The last talk shrinks into Anuma, Apple's way: it plays on as the frame turns
+// out to be the inside of one of the word's letters, which shrinks to the word
+// with the talk still inside it; then the letters light up, and are the word.
+// Anuma came out of the ZetaChain years, so the one turns into the other.
+// It's drawn as the word is laid out: same size, spacing and baseline.
+const BRIDGE_WORD = {text: COPY.anuma.word, size: 420, spacing: -12, top: 250};
+let bridgeStart = null;
+function setBridgeFont(g) {
+  // system-ui is the page's San Francisco; canvas doesn't know -apple-system
+  g.font = `600 ${BRIDGE_WORD.size}px system-ui`;
+  g.letterSpacing = `${BRIDGE_WORD.spacing}px`;
+  g.textAlign = 'center';
+  g.textBaseline = 'alphabetic';
+}
+// where to start: the word shrinks around a point that stays put, chosen near
+// the middle of the word, and as little larger as it can be there for the whole
+// first frame to be inside a letter, so that frame is all talk
+function aimBridge() {
+  const g = Object.assign(document.createElement('canvas'), {width: 1920, height: 1080}).getContext('2d', {willReadFrequently: true});
+  setBridgeFont(g);
+  // the baseline, as a line box as tall as the type puts it
+  const m = g.measureText(BRIDGE_WORD.text);
+  // (snapped to the pixel, as the page snaps its text)
+  const base = Math.floor(BRIDGE_WORD.top + (BRIDGE_WORD.size - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2 + m.fontBoundingBoxAscent);
+  g.fillText(BRIDGE_WORD.text, 960, base);
+  const {data} = g.getImageData(0, 0, 1920, 1080);
+  // a summed-area table of the solid pixels
+  const W = 1921, sum = new Uint32Array(W * 1081);
+  for (let y = 0; y < 1080; y++) {
+    let row = 0;
+    for (let x = 0; x < 1920; x++) {
+      row += data[(y * 1920 + x) * 4 + 3] > 250 ? 1 : 0;
+      sum[(y + 1) * W + x + 1] = sum[y * W + x + 1] + row;
+    }
+  }
+  const solid = (x0, y0, x1, y1) => x0 >= 0 && y0 >= 0 && x1 <= 1920 && y1 <= 1080 &&
+    sum[y1 * W + x1] - sum[y0 * W + x1] - sum[y1 * W + x0] + sum[y0 * W + x0] === (x1 - x0) * (y1 - y0);
+  // the part of the word the frame shows at scale s, scaled around (x, y)
+  const inside = (x, y, s) => solid(Math.floor(x - x / s), Math.floor(y - y / s), Math.ceil(x + (1920 - x) / s), Math.ceil(y + (1080 - y) / s));
+  let best = {scale: Infinity};
+  for (let y = Math.round(base - BRIDGE_WORD.size * .8); y < base; y += 2) {
+    for (let x = 880; x <= 1040; x += 2) {
+      if (!solid(x, y, x + 1, y + 1) || !inside(x, y, Math.min(best.scale, 400))) continue;
+      let lo = 1, hi = Math.min(best.scale, 400);
+      while (hi - lo > .05) {
+        const s = (lo + hi) / 2;
+        if (inside(x, y, s)) hi = s; else lo = s;
+      }
+      if (hi < best.scale) best = {x, y, scale: hi};
+    }
+  }
+  bridgeStart = {x: best.x, y: best.y, scale: best.scale * 1.04, base};
+}
+function drawBridge(t) {
+  const r = (t - STAGE[1]) * BRIDGE / (18.7 - STAGE[1]);
+  const on = r >= 0 && r < 2.1 && bridgeStart;
+  bridgeCanvas.style.visibility = on ? '' : 'hidden';
+  if (!on) return;
+  const g = bridge2d, {x: fx, y: fy, scale: s0, base} = bridgeStart;
+  // the shrink, even in its proportion, slow at either end, around a point
+  // that stays where it is
+  const s = Math.exp(Math.log(s0) * (1 - inOut(clamp(r / 1.5))));
+  const word = () => {
+    g.setTransform(s, 0, 0, s, fx - fx * s, fy - fy * s);
+    g.fillText(BRIDGE_WORD.text, 960, base);
+    g.setTransform(1, 0, 0, 1, 0, 0);
+  };
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.globalCompositeOperation = 'source-over';
+  g.clearRect(0, 0, 1920, 1080);
+  setBridgeFont(g);
+  g.fillStyle = '#fff';
+  word();
+  // the talk inside, over a floor of the giant words' grey, so that where the
+  // talk is dark the letters still read, and lifted so they glow; both come in
+  // as the word does, so the first frames are the talk as it was
+  const lift = smooth(clamp((r - .5) / .7)), floor = Math.round(lift * 58);
+  g.globalCompositeOperation = 'source-in';
+  g.fillStyle = `rgb(${floor},${floor},${floor + 2})`;
+  g.fillRect(0, 0, 1920, 1080);
+  g.globalCompositeOperation = 'lighten';
+  g.filter = `brightness(${(1 + .55 * lift).toFixed(3)}) saturate(${(1 + .25 * lift).toFixed(3)})`;
+  g.drawImage(videos.seoul, 0, 0, 1920, 1080);
+  g.filter = 'none';
+  g.globalCompositeOperation = 'destination-in';
+  word();
+  // then the letters light up, into the word as it's set, lit
+  g.globalCompositeOperation = 'source-atop';
+  g.fillStyle = `rgba(245,245,247,${smooth(clamp((r - 1.5) / .6)).toFixed(3)})`;
+  g.fillRect(0, 0, 1920, 1080);
+  g.globalCompositeOperation = 'source-over';
+}
+
+// the Talks card: over its tile as the grid scrolls, then opening out to the
+// frame over the bento's last moments, timed in the reel's seconds
+function drawTalkCard(t, to) {
+  const card = talkCard, {box} = talksTile;
+  card.style.visibility = t >= talksTile.at && t < to ? '' : 'hidden';
+  const opened = inOut(clamp((reel(t) - reel(STAGE[0]) + TALK_CARD.open) / TALK_CARD.open));
+  const y = box.y - (t < STAGE[0] ? scrolled(t) : scrolled(STAGE[0]));
+  const at = {x: lerp(box.x, 0, opened), y: lerp(y, 0, opened), w: lerp(box.w, 1920, opened), h: lerp(box.h, 1080, opened)};
+  Object.assign(card.style, {left: `${at.x}px`, top: `${at.y}px`, width: `${at.w}px`, height: `${at.h}px`, borderRadius: `${TALK_CARD.radius * (1 - opened)}px`});
+  const named = 1 - clamp(opened * 2.5);
+  card.querySelector('.text').style.opacity = named;
+  card.style.setProperty('--scrim', named.toFixed(3));
+  // the bento fades behind it
+  bento.style.opacity = t < STAGE[0] ? 1 - smooth(clamp(opened * 1.6)) : '';
 }
 
 // keeps the clips where the clock says, playing them in between when live
@@ -923,6 +1120,7 @@ const ready = (async () => {
   })));
   fillEditor();
   aimDive();
+  aimBridge();
 })();
 
 window.timeline = {
