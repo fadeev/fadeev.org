@@ -17,6 +17,8 @@
  *   --scale 2          draw at 2× and scale down, for smoother edges (slower)
  *   --at 3,7.5         only stills at those seconds, as recordings/at-3.png…
  *   --query bento=six  extra page parameters, such as which bento to use
+ *   --vertical         the 9:16 version for a story, 1080×1920, written as
+ *                      recordings/timeline-vertical.mp4 (with --fps 30 for Telegram)
  *
  * Needs Google Chrome and ffmpeg (brew install ffmpeg). CHROME=/path/to/chrome
  * points it at another Chrome.
@@ -38,6 +40,9 @@ const args = Object.fromEntries(
   }, []),
 );
 const fps = Number(args.fps ?? 60);
+const vertical = Boolean(args.vertical);
+const [width, height] = vertical ? [1080, 1920] : [1920, 1080];
+const name = vertical ? "timeline-vertical" : "timeline";
 const scale = Number(args.scale ?? 1);
 const out = path.resolve(root, args.out ?? "recordings");
 const stills = typeof args.at === "string" ? args.at.split(",").map(Number) : [];
@@ -84,9 +89,10 @@ const browser = await puppeteer.launch({
 try {
   const page = await browser.newPage();
   page.on("console", (message) => message.type() === "warning" || message.type() === "error" ? console.warn(message.text()) : null);
-  await page.setViewport({ width: 1920, height: 1080, deviceScaleFactor: scale });
+  await page.setViewport({ width, height, deviceScaleFactor: scale });
   // the clips keep a connection open, so the page is ready when it says so, not when the network is quiet
-  await page.goto(`http://127.0.0.1:${port}/timeline?record${typeof args.query === "string" ? `&${args.query}` : ""}`, { waitUntil: "load" });
+  const query = [vertical && "vertical", typeof args.query === "string" && args.query].filter(Boolean).map((q) => `&${q}`).join("");
+  await page.goto(`http://127.0.0.1:${port}/timeline?record${query}`, { waitUntil: "load" });
   await page.evaluate(() => window.timeline.ready);
   const { duration, poster } = await page.evaluate(() => ({ duration: window.timeline.duration, poster: window.timeline.poster }));
 
@@ -99,14 +105,14 @@ try {
     for (const t of stills) fs.writeFileSync(path.join(out, `at-${t}.png`), await frameAt(t));
     console.log(`${stills.length} stills in ${path.relative(root, out)}/`);
   } else {
-    const video = path.join(out, "timeline.mp4");
+    const video = path.join(out, `${name}.mp4`);
     const ffmpeg = spawn("ffmpeg", [
       "-y", "-loglevel", "error",
       "-f", "image2pipe", "-framerate", String(fps), "-i", "-",
       // as X asks for it: H.264 High, 4:2:0, closed GOPs, a keyframe every two
       // seconds, moov first; the frames turned to YUV as HD video is (BT.709)
       // and tagged so, or players read the colours slightly off
-      "-vf", "scale=1920:1080:flags=lanczos:out_color_matrix=bt709:out_range=tv,format=yuv420p," +
+      "-vf", `scale=${width}:${height}:flags=lanczos:out_color_matrix=bt709:out_range=tv,format=yuv420p,` +
         "setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv",
       "-c:v", "libx264", "-profile:v", "high", "-level:v", "4.2", "-preset", "slow", "-crf", "16",
       "-g", String(fps * 2), "-r", String(fps), "-movflags", "+faststart",
@@ -124,8 +130,9 @@ try {
     const [code] = await finished;
     if (code !== 0) throw new Error(`ffmpeg exited with ${code}`);
 
-    fs.writeFileSync(path.join(out, "poster.png"), await frameAt(poster));
-    console.log(`\n${path.relative(root, video)} (${frames} frames) and ${path.relative(root, out)}/poster.png`);
+    const posterFile = vertical ? "poster-vertical.png" : "poster.png";
+    fs.writeFileSync(path.join(out, posterFile), await frameAt(poster));
+    console.log(`\n${path.relative(root, video)} (${frames} frames) and ${path.relative(root, out)}/${posterFile}`);
   }
 } finally {
   await browser.close();

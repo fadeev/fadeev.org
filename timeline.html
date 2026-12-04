@@ -11,19 +11,21 @@
   and Anuma, made to be recorded for a post on X (see record-timeline.mjs).
   It plays on load at 1920×1080, scaled to fit any other window. R replays it,
   space pauses it, ?t=12.5 holds that second, and ?record waits for the
-  recorder to step it.
+  recorder to step it. ?vertical lays it out at 1080×1920 for a story.
 
   The words, clips and pictures are listed at the top of timeline.js; the
   layout and the motion are worked out there too, from a single time.
 -->
 <style>
-  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  /* near-black rather than black, so the video keeps an edge on X's pure black;
+     a neutral grey, which JPEG and H.264 keep neutral, where a hint of blue tints */
+  html, body { margin: 0; height: 100%; background: #0f0f0f; overflow: hidden; }
   /* centred in the window, and scaled to fit it by timeline.js */
   .frame {
     --sf: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Inter, sans-serif;
     --mono: "SF Mono", ui-monospace, Menlo, monospace;
     position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; overflow: hidden;
-    background: #000; color: #f5f5f7; font-family: var(--sf);
+    background: #0f0f0f; color: #f5f5f7; font-family: var(--sf);
     -webkit-font-smoothing: antialiased;
   }
   .layer { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
@@ -100,6 +102,17 @@
   .phone img { left: 0; top: 0; width: 428px; height: 900px; }
   .phone .screen { overflow: hidden; background: #000; }
   .phone video { left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+
+  /* ?vertical: the same, 1080 by 1920, for a story; timeline.js lays it out again */
+  .vertical .frame { width: 1080px; height: 1920px; }
+  .vertical .layer, .vertical canvas.laptop, .vertical .talk { width: 1080px; height: 1920px; }
+  .vertical .centered, .vertical .giant { width: 1080px; }
+  .vertical .label { font-size: 52px; }
+  /* windows as wide as the frame, less a margin; their type a little smaller to keep their lines */
+  .vertical .term, .vertical .win { font-size: 5.08px; }
+  .vertical .term-body { font-size: 6em; }
+  .vertical .code, .vertical .flying { font-size: 44px; }
+  .vertical .flying.sans { font-size: 40px; }
 </style>
 </head>
 <body>
