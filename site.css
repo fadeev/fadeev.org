@@ -1849,17 +1849,3 @@ html.pointing .talks ol:has(> li:first-child > a:hover) {
   .w-tx, .w-month { transition: none; }
   .w-new { animation: none; }
 }
-
-/* a canvas on the shelf row, scrolling with it; cat.js sizes it and draws each frame */
-.chapters {
-  position: relative;
-}
-
-/* behind the products: cat.js puts it first in the row, so they paint over it */
-.shelf-cat {
-  position: absolute;
-  top: 0;
-  left: 0;
-  pointer-events: none;
-}
-.shelf-cat[hidden] { display: none; }
