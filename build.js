@@ -27,7 +27,7 @@ const name = "Denis Fadeev";
 const pages = {
   purpose: {
     title: "Purpose",
-    description: "Purpose, a money app Denis Fadeev designed and built as a concept: cash, stocks and crypto in one list, accounts shared with someone, and an assistant you can ask about any of it.",
+    description: "How Denis Fadeev designed and built Purpose, a SwiftUI prototype that groups cash, stocks and crypto by what you plan to do with them.",
     alt: "Purpose on an iPhone: a note on the day, above cash, coins and shares",
   },
   anuma: {

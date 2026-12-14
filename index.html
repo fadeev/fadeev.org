@@ -4,6 +4,7 @@
   <link rel="preload" as="image" href="/devices/iphone.webp">
   <link rel="preload" as="image" href="/devices/xdr.webp">
 <meta charset="utf-8">
+<meta name="theme-color" content="#000000">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Denis Fadeev</title>
 <meta name="description" content="Denis Fadeev turns new technology into products people can use. Most recently he designed and built multiplayer AI at Anuma; before that, he created Ignite CLI and led developer experience at ZetaChain.">
@@ -16,10 +17,10 @@
 <meta property="og:url" content="https://fadeev.org/">
 <meta property="og:title" content="Denis Fadeev">
 <meta property="og:description" content="Denis Fadeev turns new technology into products people can use. Most recently he designed and built multiplayer AI at Anuma; before that, he created Ignite CLI and led developer experience at ZetaChain.">
-<meta property="og:image" content="https://fadeev.org/images/preview.jpg?v=3">
+<meta property="og:image" content="https://fadeev.org/images/preview.jpg?v=14">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1260">
-<meta property="og:image:alt" content="Purpose's day and Anuma's map of people nearby on two iPhones, with ZetaChain's docs on a laptop at the edge">
+<meta property="og:image:alt" content="Purpose and its hot-air balloon beside Anuma's map of people nearby, with ZetaChain on a MacBook at the edge">
 <meta name="twitter:card" content="summary_large_image">
 <!-- who the site is about, for search engines -->
 <script type="application/ld+json">
@@ -37,8 +38,8 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="/pointer.css?v=1">
-<link rel="stylesheet" href="/site.css?v=purpose">
+<link rel="stylesheet" href="/pointer.css?v=2">
+<link rel="stylesheet" href="/site.css?v=purpose2">
 </head>
 <!-- the shelf of products; a case study or About opens over it, marked by .reading -->
 <body>
@@ -62,10 +63,16 @@
   <main class="chapters">
     <section class="chapter" aria-label="Purpose">
       <figure class="device phone" data-case="purpose" tabindex="0" role="link" aria-label="Purpose case study">
-        <div class="iphone">
-          <div class="iphone-inner" data-hardware="iphone" aria-hidden="true">
-            <canvas class="hardware-frame" aria-hidden="true"></canvas>
-            <div class="hardware-content"><video class="iphone-screen" src="/images/purpose-highlight.mp4" poster="/images/purpose-highlight.jpg" muted autoplay loop playsinline preload="auto"></video></div>
+        <div class="purpose-cover" aria-hidden="true">
+          <img class="purpose-balloon" src="/images/purpose-balloon.png" width="640" height="640" alt="">
+          <div class="iphone">
+            <div class="iphone-inner" data-hardware="iphone">
+              <canvas class="hardware-frame" aria-hidden="true"></canvas>
+              <div class="hardware-content">
+                <video class="iphone-screen purpose-preview" src="/images/purpose-preview.mp4" poster="/images/purpose-preview.jpg" muted playsinline preload="none"></video>
+                <video class="iphone-screen purpose-demo" src="/images/purpose-highlight.mp4" data-poster="/images/purpose-highlight.jpg" muted playsinline preload="none"></video>
+              </div>
+            </div>
           </div>
         </div>
         <figcaption><strong>Purpose</strong>Designed and built, 2026<span class="case-link">Case study →</span></figcaption>
@@ -77,7 +84,10 @@
         <div class="iphone">
           <div class="iphone-inner" data-hardware="iphone" aria-hidden="true">
             <canvas class="hardware-frame" aria-hidden="true"></canvas>
-            <div class="hardware-content"><video class="iphone-screen" src="/images/anuma-nearby.mp4" poster="/images/anuma-nearby.jpg" muted autoplay loop playsinline preload="auto"></video></div>
+            <div class="hardware-content">
+              <video class="iphone-screen" src="/images/anuma-nearby.mp4" data-poster="/images/anuma-nearby.jpg" muted playsinline preload="none"></video>
+              <img class="anuma-map" src="/images/anuma-nearby-dark.jpg" alt="" width="540" height="1174">
+            </div>
           </div>
         </div>
         <figcaption><strong>Anuma</strong>Product Engineer, 2025–2026<span class="case-link">Case study →</span></figcaption>
@@ -216,34 +226,70 @@
   <!-- a product's case study, opened by clicking it on the shelf -->
   <article class="case" id="purpose" hidden aria-labelledby="purpose-title">
     <a class="case-back" href="/"><svg viewBox="0 0 9 16" aria-hidden="true"><path d="M7.5 1.5 1.5 8l6 6.5"/></svg>Back</a>
-    <div class="case-device"></div>
-
-    <h1 id="purpose-title">Purpose</h1>
-    <p class="role">Designed and built, 2026</p>
-
-    <p class="lede">Purpose is a concept for one app for all your money: cash, stocks and crypto, in accounts of your own or shared with someone, with an assistant you can ask about any of it.</p>
-
-    <p class="lede">I designed it and built it as a prototype. The recording above runs through it in a minute and a half. The money and the people in it are made up.</p>
-
-    <h2>The day, in a few lines</h2>
-    <p>Purpose opens on a short note about your day, written from what you hold: what moved, what your staked coins earned, and what's waiting on you. Under it is everything you own in one list, cash, coins and shares together, and after them the accounts you share.</p>
-    <p>When something needs your attention, the note leads with it. When USDT slipped under a dollar, the note said so first, and Cash counted it at its market price until it recovered, then marked it back at $1.</p>
-
-    <h2>Ask anything</h2>
-    <p>A bar at the bottom of every screen takes a question. Ask how your portfolio is doing, and it answers in a few sentences, then shows the total as one bar split into accounts, each of which opens to show what's in it. On a coin's or a stock's page, you ask about that one.</p>
-    <p>Some answers are things to use, not just read. Ask what $100 a month in Bitcoin would have made, and the answer is a chart with two sliders, for how much and since when, and a button that buys that amount, following the sliders as they move.</p>
+    <div class="purpose-intro">
+      <div>
+        <h1 id="purpose-title">Purpose</h1>
+        <p class="role">Designed and built in SwiftUI, 2026</p>
+        <p class="lede">I built <a href="https://ownpurpose.app/">Purpose</a> to track long‑term investments and active trades in one portfolio.</p>
+        <p>The iPhone prototype shows cash, stocks and crypto on a single screen. How you use each asset determines which figures you see and how often they update.</p>
+      </div>
+      <div class="purpose-player">
+        <div class="case-device"></div>
+        <button type="button" class="purpose-toggle" aria-label="Play Purpose demo"></button>
+      </div>
+    </div>
 
     <h2>Keep, Trade and Degen</h2>
-    <p>Each holding sits in Keep, Trade or Degen, and its page changes to match. Keep is for the long run, and shows quietly what the holding is worth to you and what you've made since you bought it. Trade shows the live price with the bid and ask, your average price across the chart, and where you bought and sold. Degen is trading turned up loud: a feed of what other people are buying and selling as it happens, and a screen that fills with falling arrows as the price drops. A menu at the top of the page switches between them.</p>
+    <p>For long-term holdings in Keep, I show the position value and the asset's one-year price change. Trade rows show the latest price, the day's percentage change and a sparkline.</p>
+    <p>I staggered the updates so the entire list wouldn't move at once. Each sparkline adds a point every two to three seconds by default. On the detail screen, the price chart updates with every tick.</p>
+    <p>Open Bitcoin in Keep and you see the value of your 0.21 BTC above a one-year chart. Switch to Trade and you see the price per bitcoin, the bid, ask and spread, and a one-day chart.</p>
+    <p>Degen is Trade turned up loud. Its chart covers roughly two minutes, and the arrows behind it change direction with the price trend and move faster as the percentage change grows.</p>
+    <div class="purpose-modes">
+      <img loading="lazy" src="/images/purpose-keep.jpg" width="720" height="1000" alt="Keep shows the value of 0.21 BTC and a one-year chart above Send and Swap">
+      <img loading="lazy" src="/images/purpose-trade.jpg" width="720" height="1000" alt="Trade shows Bitcoin’s price, bid, ask and spread above a one-day chart">
+      <img loading="lazy" src="/images/purpose-degen.jpg" width="540" height="750" alt="Degen shows falling red arrows behind two minutes of Tesla trades">
+    </div>
 
-    <h2>Sending money</h2>
-    <p>Plus opens what you can do with money: add it, send it, receive it, swap it, or start a shared account. Sending starts from the people you've paid before, then an amount, with what you sent them last time a tap away. The payment goes into the conversation like a question does: Send $25 to Sam, answered by a card that says who it goes to, from which account, and the fee, which is under a cent. Nothing moves until you slide.</p>
+    <h2>Drag and drop</h2>
+    <p>As you drag Apple from Keep into Trade, the row switches from the value of your shares to the price per share. The sparkline appears before you release the row, so you can preview the change.</p>
+    <p>SwiftUI's default drag preview scaled the row down. I used UIKit to keep it at full size and update its contents as it crosses between groups.</p>
+    <p>To distinguish reordering from pairing, I added a 350 ms delay. Drag Ethereum past Bitcoin and the list makes room. Pause over the center of the Bitcoin row and the two rows lift together. Release to compare the assets or start a swap, and the arrows between the two rows turn the swap around.</p>
+    <div class="purpose-gestures">
+      <figure>
+        <button type="button" class="purpose-clip purpose-crop" aria-label="Play moving Apple into Trade">
+          <video aria-hidden="true" muted playsinline loop preload="none" width="640" height="880" src="/images/purpose-drag.mp4" data-poster="/images/purpose-drag.jpg"></video>
+        </button>
+        <figcaption>Apple, dragged from Keep into Trade and back</figcaption>
+      </figure>
+      <figure>
+        <button type="button" class="purpose-clip purpose-crop" aria-label="Play pairing Ethereum with Bitcoin">
+          <video aria-hidden="true" muted playsinline loop preload="none" width="640" height="880" src="/images/purpose-pair.mp4" data-poster="/images/purpose-pair.jpg"></video>
+        </button>
+        <figcaption>Ethereum paired with Bitcoin, then the swap turned around</figcaption>
+      </figure>
+    </div>
 
-    <h2>Shared accounts</h2>
-    <p>An account can belong to two people, each with a half: in the recording it's Family, between you and Maya. Deposits go straight in. Withdrawals over $500 need you both, and so does changing that rule. When Maya asks to send $1,200 for a flat deposit, you see who it's for and why, and approve it with a slide. It leaves as soon as you do, and a request nobody approves expires on its own. A second shared account, for a trip, is waiting for Sam to join.</p>
+    <section class="purpose-detail">
+      <div>
+        <h2>Ask</h2>
+        <p>Ask “What if I’d put $100 a month into Bitcoin?” and the reply includes an investment calculator.</p>
+        <p>I added sliders for the monthly contribution and start date so you can test different scenarios without repeating the question. As you drag, the dotted line tracks cumulative contributions and the orange line tracks the value of the investment.</p>
+      </div>
+      <button type="button" class="purpose-clip" aria-label="Play adjusting the monthly amount and start date">
+        <video aria-hidden="true" muted playsinline loop preload="none" width="540" height="954" src="/images/purpose-ask.mp4" data-poster="/images/purpose-ask.jpg"></video>
+      </button>
+    </section>
 
-    <h2>Compare and swap</h2>
-    <p>Drop one holding on another, and Purpose offers to compare them or to swap one for the other. Compare lays their charts over each other, as change rather than price, beside what each costs, what you hold of it and how big its market is, with a button to make the swap.</p>
+    <section class="purpose-detail">
+      <div>
+        <h2>Shared accounts</h2>
+        <p>Shared accounts appear below your personal holdings. Each account shows its full balance and your share. Only your share counts toward your portfolio total.</p>
+        <p>In the demo, payments over $500 require both account holders' approval. Maya initiates a $1,200 payment for a rental deposit. When you slide to approve it, a green ring closes around both profile photos to confirm the two approvals before the balance updates.</p>
+      </div>
+      <button type="button" class="purpose-clip purpose-crop" aria-label="Play approving a shared payment">
+        <video aria-hidden="true" muted playsinline loop preload="none" width="640" height="880" src="/images/purpose-approve.mp4" data-poster="/images/purpose-approve.jpg"></video>
+      </button>
+    </section>
 
     <div class="case-end">
       <p>Let's talk.</p>
@@ -614,7 +660,7 @@
   </dialog>
 
 <script src="/pointer.js?v=1"></script>
-<script src="/site.js?v=pointer-shared"></script>
+<script src="/site.js?v=purpose2"></script>
 <script type="module" src="/laptop-3d/start.js"></script>
 <script type="module" src="/devices/start.js"></script>
 </body>

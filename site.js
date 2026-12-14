@@ -605,6 +605,8 @@ const pointAt = startPointer((under, { y, target }) => {
   const link = under?.closest(snaps);
   const info = under?.closest(".info");
   const play = under?.closest(plays);
+  const clip = under?.closest(".purpose-clip, .purpose-toggle");
+  if (clip) return { label: clip.classList.contains("playing") ? "Pause" : "Play", over: clip };
   const handle = under?.closest(".lid-toggle");
   const opens = !document.body.classList.contains("reading") && under?.closest(".device[data-case]");
   const laptop = under?.closest(".laptop.model-ready");
@@ -668,6 +670,7 @@ if (location.pathname.endsWith(".html") || /.\/$/.test(location.pathname)) {
  */
 function warmUp(root) {
   for (const video of root.querySelectorAll("video[data-poster]")) {
+    if (root === document && video.closest(".purpose-clip")) continue;
     video.poster = video.dataset.poster;
     video.removeAttribute("data-poster");
   }
@@ -720,7 +723,9 @@ function hide() {
 // name only the product that is moving, so the other one stays in the crossfade
 function nameDevice(id) {
   for (const device of document.querySelectorAll(".device[data-case]")) {
-    device.style.viewTransitionName = device.dataset.case === id ? id : "";
+    // Leave Purpose's backdrop on the shelf as the phone moves into the article.
+    const product = device.querySelector(".purpose-cover .iphone") ?? device;
+    product.style.viewTransitionName = device.dataset.case === id ? id : "";
   }
 }
 
@@ -819,18 +824,60 @@ addEventListener("keydown", (event) => {
 
 route(false);
 
-/*
- * For people who'd rather not have motion, Anuma's recording stays on its
- * first frame, and the first Terminal windows are open from the start
- * rather than opening as their products come into view.
- */
-if (instant) {
-  for (const video of document.querySelectorAll("video[autoplay]")) {
-    video.removeAttribute("autoplay");
-    video.pause();
+// The recordings themselves are the buttons. Remember a deliberate pause
+// when the reader scrolls away, and wait for a tap with reduced motion.
+{
+  const demo = document.querySelector(".purpose-demo");
+  const phone = demo.closest(".device");
+  const syncPhone = () => {
+    phone.toggleAttribute("inert", reading?.article.id === "purpose");
+  };
+  syncPhone();
+  addEventListener("route", syncPhone);
+
+  const paused = new WeakSet();
+  const inView = new IntersectionObserver(entries => {
+    for (const { target, intersectionRatio } of entries) {
+      if (intersectionRatio < 0.45) target.pause();
+      else if (!instant && !paused.has(target) && !target.ended) target.play().catch(() => {});
+    }
+  }, { threshold: 0.45 });
+
+  for (const button of document.querySelectorAll(".purpose-toggle, .purpose-clip")) {
+    const video = button.querySelector("video") ?? demo;
+    const label = button.getAttribute("aria-label");
+    const update = () => {
+      button.classList.toggle("playing", !video.paused);
+      button.setAttribute("aria-label", video.paused ? label : label.replace("Play", "Pause"));
+      if (button.matches(":hover")) pointAt();
+    };
+    button.addEventListener("click", () => {
+      if (video.paused) {
+        paused.delete(video);
+        video.play().catch(() => {});
+      } else {
+        paused.add(video);
+        video.pause();
+      }
+    });
+    video.addEventListener("play", update);
+    video.addEventListener("pause", update);
+    inView.observe(video);
   }
+}
+
+// With reduced motion the videos keep their posters and the terminals start open.
+if (instant) {
   for (const window of [localnet, ignite]) window.element.classList.add("open");
 } else {
+  // Lift off once on arrival. Returning from a case study keeps the balloon aloft.
+  if (!reading) {
+    document.querySelector(".purpose-balloon").animate(
+      [{ transform: "translate(-60%, 52%) rotate(-6deg)" }, { transform: "none" }],
+      { duration: 2400, easing: "cubic-bezier(0.3, 1, 0.6, 1)" },
+    );
+  }
+
   // a case study's recordings load and play only while they're on screen
   const onScreen = new IntersectionObserver((entries) => {
     for (const { target, isIntersecting } of entries) {
@@ -838,34 +885,72 @@ if (instant) {
       else target.pause();
     }
   }, { threshold: 0.25 });
-  for (const video of document.querySelectorAll(".case video:not(.iphone-screen)")) onScreen.observe(video);
+  for (const video of document.querySelectorAll(".case:not(#purpose) video[loop]")) onScreen.observe(video);
 
-  /*
-   * In Anuma's case study the two phones take turns, so only one of them
-   * moves at a time: the one from the shelf plays to its end, then the dark
-   * one, then the first again. Back on the shelf, the first loops on its own.
-   */
-  const light = document.querySelector(".device[data-case=anuma] video");
-  const dark = document.querySelector(".companion video");
-  const turns = () => {
-    if (reading?.article.id === "anuma") {
-      light.loop = false;
-      return;
+  // The shelf and each article have their own set of recordings.
+  // Purpose keeps its place in the short preview while the full demo plays.
+  const preview = document.querySelector(".purpose-preview");
+  const nearby = document.querySelector("[data-case=anuma] video");
+  const chat = document.querySelector(".companion video");
+  const shelfPhones = [preview, nearby];
+  const phones = [preview, nearby, chat];
+  const visible = new Set();
+  let current = preview;
+
+  // Keep the dark map in place until the light recording is ready to move.
+  nearby.addEventListener("playing", () => nearby.classList.add("playing"));
+  nearby.addEventListener("pause", () => nearby.classList.remove("playing"));
+
+  function playPhone() {
+    const group = reading?.article.id === "anuma" ? [nearby, chat] : shelfPhones;
+    const available = group.filter(video => visible.has(video));
+    if (!available.includes(current)) current = available[0];
+    for (const video of phones) {
+      if (video !== current) video.pause();
     }
-    dark.pause();
-    dark.currentTime = 0;
-    // one that had played to its end starts over, which Safari won't do by itself once it loops
-    if (light.ended) light.currentTime = 0;
-    light.loop = true;
-    light.play().catch(() => {});
-  };
-  light.addEventListener("ended", () => {
-    dark.currentTime = 0;
-    dark.play().catch(() => {});
+    if (!current) return;
+    if (current.ended) current.currentTime = 0;
+    current.play().catch(() => {});
+  }
+
+  const inView = new IntersectionObserver(entries => {
+    // On the snapping shelf the next phone peeks in from the right.
+    // Keep it paused until the swipe brings it fully into view.
+    const threshold = !reading && narrow.matches ? 0.95 : 0.5;
+    for (const { target, intersectionRatio } of entries) {
+      if (intersectionRatio >= threshold) visible.add(target);
+      else visible.delete(target);
+    }
+    playPhone();
+  }, { threshold: [0.5, 0.95] });
+
+  for (const video of phones) {
+    inView.observe(video);
+    video.addEventListener("ended", () => {
+      if (video !== current) return;
+      current = phones.find(other => other !== video && visible.has(other));
+      playPhone();
+    });
+  }
+
+  for (const video of shelfPhones) {
+    const device = video.closest(".device");
+    const choose = () => {
+      if (reading || current === video || !visible.has(video)) return;
+      current = video;
+      playPhone();
+    };
+    device.addEventListener("focus", choose);
+    device.addEventListener("pointerenter", event => {
+      if (event.pointerType === "mouse") choose();
+    });
+  }
+
+  addEventListener("route", () => {
+    if (reading?.article.id === "anuma") current = nearby;
+    else if (chat.currentTime) chat.currentTime = 0;
+    playPhone();
   });
-  dark.addEventListener("ended", () => light.play().catch(() => {}));
-  addEventListener("route", turns);
-  turns();
 }
 
 /*

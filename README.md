@@ -17,6 +17,14 @@ serves the site at http://localhost:8080, reloading on every save. Every address
 
 The shelf shows WebP renders of the iPhone and Pro Display XDR. The Purpose, Anuma and Tendermint case studies load the corresponding meshopt-compressed GLBs in `devices/`, with the existing videos and wallet over their screens.
 
+Purpose plays first on the shelf. When both phones are visible they take turns, and pointing at or focusing a phone gives it the next turn immediately. The balloon comes from `folio/site/teasers/phone/balloon.png`. The short clip `images/purpose-preview.mp4` comes from `folio/site/teasers/takes/launch5-bitcoin.mp4`, encoded with ffmpeg at `-vf fps=60,scale=804:1748:flags=lanczos -pix_fmt yuv420p -c:v libx264 -preset fast -crf 16 -movflags +faststart -an`. Its first frame is the poster.
+
+The Purpose case study plays the full `images/purpose-highlight.mp4`. Keep and Trade show Bitcoin from `folio/site/teasers/takes/launch5-keep.mp4` at 5.7 seconds and `launch5-bitcoin.mp4` at 6.835 seconds, with `crop=1206:1676:0:218,scale=720:1000:flags=lanczos`. Degen is from the full recording at 64 seconds with `crop=540:750:0:96`.
+
+The four short clips loop in view. Click or tap any recording to pause or resume it. With reduced motion all recordings wait for a click or tap. The drag, pair and approve clips are from `folio/site/video/`, scaled to 640 × 880. The Ask clip starts at 70.50 seconds in the full recording and runs for 8.22 seconds with `crop=540:954:0:86`. The posters are frames at 1.28 seconds for drag, 2.8 for pair, 1.42 for approve and 0.82 for Ask.
+
+Anuma's idle map on the shelf is a frame from `anuma-chat-dark.mp4` at 0.35 seconds, cropped and scaled with `crop=1206:2622:195:195:exact=1,scale=540:1174:flags=lanczos`. It fades out over 360 ms when People Nearby starts playing. The case study keeps its light map.
+
 The ZetaChain laptop uses Three.js and the GLB in `laptop-3d/`. The build bundles its browser modules with esbuild. After editing those modules, run `node build.js` to refresh the bundles.
 
 `laptop-3d/macbook.glb` is meshopt-compressed with WebP textures, 1.2 MB down from 10.6 MB. Its named nodes stay as they were, since the lid's hinge and the screen are found by name. To compress a new version of the model the same way:

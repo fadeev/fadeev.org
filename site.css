@@ -22,9 +22,12 @@
 }
 
 :root {
-  --bg: #fff;
-  --text: #111;
-  --muted: #6e6e73; /* as faint as small text can be and still read easily */
+  color-scheme: dark;
+  --bg: #000;
+  --text: #f5f5f7;
+  --muted: #a1a1a6;
+  --rule: #29292c;
+  --surface: #1c1c1e;
   --side: 2rem; /* the least margin on either side */
   --vw: 100vw;
   --screen: 100vh;
@@ -59,20 +62,20 @@ a {
 /* ---------- Masthead ---------- */
 
 /*
- * The name lines up with the first product's screen, the phone's: past
- * the room the phone keeps beside it, and inside its 13 point border.
+ * The name lines up with the first product's caption.
  * It's pinned to the window, so it stays put while the row scrolls under
  * it.
  */
 .masthead {
   position: fixed;
+  z-index: 1; /* above Purpose's glow and the case study it opens */
   top: calc((var(--screen) - var(--extent)) / 2);
   left: 0;
   box-sizing: border-box;
   width: 100vw;
   margin: 0;
   padding-block: 0;
-  padding-inline: calc(var(--side) + var(--phone-left) + var(--phone-h) * 13 / 900) var(--side);
+  padding-inline: calc(var(--side) + var(--inset)) var(--side);
 }
 
 .masthead h1 {
@@ -188,7 +191,7 @@ body:has(#about:not([hidden])) .info .dot {
 body {
   --name: 1.8rem; /* the name's line */
   --tagline: 1.5rem; /* the line under it, on the shelf */
-  --above: clamp(2rem, 8vh, 5rem); /* between the name and the tallest product */
+  --above: clamp(2rem, 5vh, 3rem); /* between the name and the tallest product */
   --aspect: tan(atan2(var(--vw), var(--screen)));
   --tallest: clamp(0.62, 0.62 + (var(--aspect) - 1.6) * 0.6, 0.7);
   /* the column the laptop's base and the display's body are as wide as */
@@ -205,17 +208,8 @@ body {
    */
   --laptop-h: calc(var(--scol) * 294 / 486);
   --phone-h: calc(var(--scol) * (294 / 486 + 1359 / 1654) / 2);
-  /*
-   * The same space between every pair of products, from the edge of one
-   * to the edge of the next, terminals included. At first the phones have
-   * most of the window, and the laptop after them is partly in view, its
-   * terminals waiting until it's swiped all the way in.
-   */
-  --apart: 17vw;
-  /* but two phones in a row stand closer, as a pair, a quarter of a phone apart */
-  --pair: max(3rem, var(--phone-h) * 428 / 900 / 4);
-  /* the phone stands in from the edge, with room for at least twice the laptop's terminals */
-  --phone-left: max(var(--scol) * 100 / 486, 17vw);
+  --apart: 9.5vw;
+  --inset: 13vw;
   /* how much taller than the laptop the tallest product stands */
   --taller: calc(max(var(--scol) * 1359 / 1654, var(--phone-h)) - var(--laptop-h));
   /* above the laptop's top: the name and the line under it, and the tallest product's extra height */
@@ -259,7 +253,7 @@ html::-webkit-scrollbar {
   flex: none;
   display: flex;
   align-items: flex-end;
-  padding: calc(var(--name) + var(--tagline) + var(--above)) max(var(--side), (100vw - var(--scol) * 1854 / 1654) / 2) 0 var(--side);
+  padding: calc(var(--name) + var(--tagline) + var(--above)) max(var(--side), (100vw - var(--scol) * 1854 / 1654) / 2) 0 calc(var(--side) + var(--inset));
 }
 
 /* one job: its product and caption; dragged past either end, the products stretch by --stretch */
@@ -275,16 +269,22 @@ html::-webkit-scrollbar {
   margin-left: var(--apart);
 }
 
+/* A little extra space beyond Purpose's balloon. */
+.chapter:has(> .phone) + .chapter:has(> .phone) {
+  margin-left: calc(var(--apart) + clamp(1rem, 2.5vw, 3rem));
+}
+
+/* Leave the role under Anuma room to run past a short phone in landscape. */
+.chapter:has(.phone) + .chapter:has(.laptop) {
+  margin-left: max(var(--apart), 12rem - var(--phone-h) * 428 / 900);
+}
+
 /*
  * the laptop's terminals reach the edges of its box, but the display's
  * body starts 100 points in, so the space before it is that much less
  */
 .chapter + .chapter:has(.xdr) {
   margin-left: calc(var(--apart) - var(--scol) * 100 / 1654);
-}
-
-.chapter:has(> .phone) + .chapter:has(> .phone) {
-  margin-left: var(--pair);
 }
 
 html.dragging {
@@ -296,10 +296,8 @@ html.dragging {
  * A page wider than a phone's screen makes the browser zoom out to fit
  * it, so on phones the row scrolls inside the screen-sized body instead,
  * which touch scrolls and bounces natively, and a swipe anywhere on the
- * screen moves it, not only one across the products. The laptop,
- * terminals and all, is as wide as the screen, and the phone, narrow
- * beside it, half as tall again, so it isn't lost on a small screen; past
- * it, the laptop peeks in at the edge as a hint to swipe.
+ * screen moves it, not only one across the products. In landscape,
+ * the available height can limit the size of the products first.
  */
 @media (max-width: 700px) {
   :root {
@@ -308,11 +306,13 @@ html.dragging {
   }
 
   body {
-    --scol: calc((100vw - 2 * var(--side)) * 486 / 583);
-    --phone-h: calc(var(--laptop-h) * 1.5);
-    --phone-left: 2.5rem;
-    --apart: 4.5rem; /* enough that the phone's caption, running on past it, clears the laptop's */
-    --pair: var(--apart); /* one product a swipe, so the phones needn't pair up */
+    --scol: min(
+      (100vw - 2 * var(--side)) * 486 / 583,
+      (var(--screen) - var(--dcap) - var(--name) - var(--tagline) - var(--above) - 3rem) * 486 / (294 * 1.7)
+    );
+    --phone-h: calc(var(--laptop-h) * 1.7);
+    --inset: 5vw;
+    --apart: 4.5rem; /* leave room for the caption under Anuma */
     --dcap: 4.6rem; /* the caption, and the line under it that says it opens */
     width: auto;
   }
@@ -387,11 +387,6 @@ figcaption {
   --h: calc(var(--col) * 294 / 486);
 }
 
-/* the first product, a phone, stands in from the edge; the next one is just --apart after it */
-.chapter:first-child .device.phone {
-  margin-left: var(--phone-left);
-}
-
 /* under the laptop's base or the display's body */
 .device figcaption {
   width: var(--col);
@@ -454,7 +449,7 @@ figcaption {
   background: rgb(255 255 255 / 0.8);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
-  color: var(--text);
+  color: #111;
   font-weight: 500;
   transition: background 0.2s, transform 0.2s;
 }
@@ -499,6 +494,21 @@ figcaption {
   background: url("/devices/xdr.webp") center / contain no-repeat;
 }
 
+/* Trace the glass, above both the still and the live model. Keep the
+ * highlight one CSS pixel wide after the display scales down. */
+.xdr-model::after {
+  content: "";
+  position: absolute;
+  inset: 2px 2px auto;
+  height: 940px;
+  box-sizing: border-box;
+  border: calc(1px / var(--k)) solid #48484c;
+  border-top-color: #58585c;
+  border-bottom-color: #363639;
+  border-radius: 12px;
+  pointer-events: none;
+}
+
 .hardware-frame {
   position: absolute;
   inset: 0;
@@ -511,6 +521,78 @@ figcaption {
 .hardware-live .hardware-frame { visibility: visible; }
 .hardware-content { position: absolute; top: 0; left: 0; transform-origin: top left; overflow: hidden; }
 .xdr-screen { transform: matrix(1.00388, 0, 0, .995954, 28.9176, 28.4153); width: 1590px; height: 891px; background: #fff; }
+
+/* ---------- Purpose ---------- */
+
+/* Leave room past the phone's right edge for the app icon's balloon. */
+.chapter .purpose-cover {
+  position: relative;
+  font-size: calc(var(--phone-h) / 540);
+  width: 318em;
+}
+
+.chapter .purpose-cover::before {
+  content: "";
+  position: absolute;
+  inset: -28% -56% -2% -54%;
+  background:
+    radial-gradient(ellipse 30% 25% at 68% 28%, #fa843739, transparent),
+    radial-gradient(ellipse 43% 43% at 52% 46%, #434359, #152236 45%, #080e17 66%, transparent);
+  pointer-events: none;
+}
+
+.chapter .purpose-cover .iphone {
+  position: relative;
+  filter: drop-shadow(4em 4em 6em #0005);
+}
+
+/* A little of the balloon's light catches the top corner of the frame. */
+.chapter .purpose-cover .iphone::after {
+  content: "";
+  position: absolute;
+  inset: 0.6% 1.37% 0.6% 1.64%;
+  border-radius: 16% / 8%;
+  border-top: 1.6em solid #ffc08b85;
+  border-right: 1.5em solid #ffbc6c70;
+  mask-image: radial-gradient(ellipse 46% 28% at 90% 0%, #000, transparent);
+  pointer-events: none;
+}
+
+.purpose-balloon {
+  position: absolute;
+  top: -16%;
+  left: 220em;
+  width: 172em;
+  height: auto;
+  transform-origin: 50% 80%;
+  rotate: 4deg;
+}
+
+@media (max-width: 700px) {
+  .purpose-balloon {
+    top: max(-11%, var(--above) * -0.8);
+    left: 228em;
+    width: 152em;
+  }
+  .chapter .purpose-cover::before { inset: -21% -44% -1% -52%; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chapter .purpose-balloon {
+    animation: drift 5.5s ease-in-out infinite;
+  }
+}
+
+@keyframes drift {
+  25% { translate: 1% 1.6%; rotate: 4.4deg; }
+  75% { translate: -1% -1.6%; rotate: 3.6deg; }
+}
+
+.chapter .purpose-demo,
+.case .purpose-preview,
+.case .purpose-balloon {
+  display: none;
+}
 
 /* ---------- Phone ---------- */
 
@@ -535,6 +617,25 @@ figcaption {
 .iphone-inner { background: url("/devices/iphone.webp") center / contain no-repeat; }
 .iphone-inner .hardware-content { transform: matrix(.981478, 0, 0, .979743, 16.6421, 21.9601); width: 402px; height: 874px; border-radius: 59px; }
 .iphone-screen { display: block; width: 100%; height: 100%; object-fit: cover; background: #fff; }
+
+/* The dark map lines up with the first frame of People Nearby. */
+.anuma-map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #071528;
+  pointer-events: none;
+  transition: opacity 360ms ease-in-out;
+}
+
+.playing + .anuma-map {
+  opacity: 0;
+}
+
+.case .anuma-map {
+  display: none;
+}
 
 /*
  * the caption runs on past the phone, which is narrower than the others,
@@ -585,7 +686,6 @@ body.reading {
 /* the name sits over the column, and scrolls away with it */
 .reading .masthead {
   position: absolute;
-  z-index: 1; /* above the case study, which starts at the top of the page too */
   pointer-events: none; /* but only the name takes clicks, not the whole bar */
   top: var(--mast-pad);
   padding-inline: max(var(--side), (100vw - min(680px, 100vw - 2 * var(--side))) / 2);
@@ -622,13 +722,13 @@ body.reading {
   gap: 0.5rem;
   padding: 0.55rem 1.05rem 0.55rem 0.9rem;
   border-radius: 999px;
-  background: #f2f2f2;
+  background: var(--surface);
   color: var(--text);
   transition: background 0.15s;
 }
 
 .pill:hover {
-  background: #e9e9e9;
+  background: #303033;
 }
 
 .pill svg {
@@ -645,7 +745,7 @@ body.reading {
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid #ececec;
+  border-top: 1px solid var(--rule);
   font-size: 14px;
 }
 
@@ -654,7 +754,7 @@ body.reading {
   grid-template-columns: 5.5rem minmax(0, 1fr);
   gap: 1.25rem;
   padding: 0.85rem 0;
-  border-bottom: 1px solid #ececec;
+  border-bottom: 1px solid var(--rule);
 }
 
 .contact span {
@@ -668,7 +768,7 @@ body.reading {
 
 .contact a:hover {
   text-decoration: underline;
-  text-decoration-color: rgb(0 0 0 / 0.25);
+  text-decoration-color: rgb(255 255 255 / 0.35);
   text-underline-offset: 0.2em;
 }
 
@@ -783,7 +883,7 @@ body.reading {
 
 .case p a {
   text-decoration: underline;
-  text-decoration-color: rgb(0 0 0 / 0.25);
+  text-decoration-color: rgb(255 255 255 / 0.35);
   text-underline-offset: 0.2em;
 }
 
@@ -824,7 +924,208 @@ body.reading {
   width: 100%;
   height: auto;
   border-radius: 6px;
-  background: #f2f2f2;
+  background: var(--surface);
+}
+
+/* Let the screens spread out while the paragraphs keep their reading width. */
+.purpose-intro,
+.purpose-detail,
+.purpose-gestures,
+.purpose-modes {
+  --spread: min(var(--limit), 100vw - 2 * var(--side));
+  margin-inline: calc((var(--doc) - var(--spread)) / 2);
+  display: grid;
+  align-items: center;
+  gap: clamp(2rem, 7vw, 7rem);
+  margin-block: clamp(4rem, 8vw, 7rem);
+}
+
+.reading:has(#purpose:not([hidden])) .masthead {
+  padding-inline: max(var(--side), (100vw - 880px) / 2);
+}
+
+@media (min-width: 881px) and (max-width: 1080px) {
+  #purpose .case-back {
+    left: auto;
+    right: 3rem;
+  }
+}
+
+.purpose-intro {
+  --limit: 880px;
+  grid-template-columns: 1.25fr 1fr;
+  margin-top: 0;
+}
+
+.case .purpose-intro h1,
+.case .purpose-detail h2 {
+  margin-top: 0;
+}
+
+#purpose h2 {
+  font-size: clamp(21px, 2.1vw, 26px);
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+
+.case .purpose-intro .lede {
+  font-size: clamp(22px, 2.35vw, 30px);
+  line-height: 1.28;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.purpose-player {
+  position: relative;
+  justify-self: center;
+  isolation: isolate;
+}
+
+.purpose-player::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -10% -55% 0;
+  right: max(-55%, (var(--spread) - 100vw) / 2);
+  background:
+    radial-gradient(ellipse 29% 27% at 70% 27%, #fa843728, transparent),
+    radial-gradient(ellipse closest-side, #192e4b, transparent);
+  pointer-events: none;
+}
+
+.purpose-intro .case-device {
+  margin: 0;
+}
+
+.purpose-intro .device.phone {
+  --phone-h: clamp(400px, var(--screen) * 0.66, 600px);
+}
+
+.purpose-toggle,
+.purpose-clip {
+  display: block;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 1rem;
+  cursor: pointer;
+}
+
+.purpose-toggle {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 20% / 10%;
+}
+
+.purpose-modes,
+.purpose-gestures {
+  margin-top: 2.5rem;
+}
+
+.purpose-modes {
+  --limit: 1080px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1rem, 2.5vw, 2.5rem);
+}
+
+.purpose-modes img,
+.purpose-clip video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1.25rem;
+}
+
+.purpose-gestures {
+  --limit: 880px;
+  grid-template-columns: 1fr 1fr;
+}
+
+.purpose-gestures figure,
+.purpose-clip {
+  min-width: 0;
+}
+
+.purpose-clip {
+  width: 100%;
+}
+
+.purpose-gestures figcaption {
+  text-align: center;
+}
+
+/* a crop out of a longer screen fades at its top and bottom, rather than cutting a row in half */
+.purpose-crop video {
+  -webkit-mask-image: linear-gradient(transparent, #000 4%, #000 93%, transparent);
+  mask-image: linear-gradient(transparent, #000 4%, #000 93%, transparent);
+}
+
+/* the approve clip has its buttons at the very bottom, so only its top fades */
+.purpose-detail .purpose-crop video {
+  -webkit-mask-image: linear-gradient(transparent, #000 4%);
+  mask-image: linear-gradient(transparent, #000 4%);
+}
+
+/*
+ * The text between the wide parts starts where the title does, on the
+ * left of the same 880px grid, and keeps its reading width.
+ */
+#purpose > h2,
+#purpose > p {
+  width: var(--doc);
+  margin-left: calc((var(--doc) - min(880px, 100vw - 2 * var(--side))) / 2);
+}
+
+.purpose-detail {
+  --limit: 880px;
+  grid-template-columns: 1.15fr 1fr;
+}
+
+.purpose-detail:last-of-type {
+  grid-template-columns: 1fr 1.15fr;
+}
+
+.purpose-detail:last-of-type .purpose-clip {
+  order: -1;
+}
+
+@media (max-width: 700px) {
+  .purpose-intro,
+  .purpose-detail,
+  .purpose-detail:last-of-type {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .purpose-intro .role { margin-bottom: 1.25rem; }
+
+  .purpose-intro .device.phone {
+    --phone-h: min(112vw, var(--screen) * 0.53);
+  }
+
+  .purpose-player::before {
+    inset-inline: max(-55%, (100% - 100vw) / 2);
+  }
+
+  .purpose-modes {
+    grid-template-columns: repeat(3, min(76vw, 310px));
+    margin-inline: calc(-1 * var(--side));
+    padding-inline: var(--side);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--side);
+    scrollbar-width: none;
+  }
+
+  .purpose-modes img { scroll-snap-align: center; }
+  .purpose-detail:last-of-type .purpose-clip { order: 0; }
+  .purpose-clip { max-width: 360px; margin-inline: auto; width: 100%; }
+}
+
+@media (max-width: 540px) {
+  .purpose-gestures { grid-template-columns: 1fr; }
 }
 
 /* photos and videos are wider than the text, all to one width */
@@ -866,13 +1167,13 @@ body.reading {
   margin-block: 2rem 3rem;
 }
 
-/* a recording of the app at work, with a hairline so its white keeps its edge */
+/* a recording of the app at work */
 .case-clip video {
   display: block;
   width: 100%;
   height: auto;
   border-radius: 8px;
-  outline: 1px solid rgb(0 0 0 / 0.08);
+  outline: 1px solid rgb(255 255 255 / 0.12);
   outline-offset: -1px;
 }
 
@@ -927,10 +1228,10 @@ body.reading {
   grid-template-columns: repeat(4, 1fr);
 }
 
-/* a hairline, so the white covers keep their edge on the white page */
+/* keep dark covers distinct from the page */
 .case-videos img {
   aspect-ratio: 16 / 9;
-  outline: 1px solid rgb(0 0 0 / 0.08);
+  outline: 1px solid rgb(255 255 255 / 0.12);
   outline-offset: -1px;
 }
 
@@ -1042,12 +1343,12 @@ html:has(.lid-toggle[aria-expanded="false"]:hover) .pointer.shown::after {
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid #ececec;
+  border-top: 1px solid var(--rule);
   font-size: 14px;
 }
 
 .talks li {
-  border-bottom: 1px solid #ececec;
+  border-bottom: 1px solid var(--rule);
 }
 
 .talks li,
@@ -1132,12 +1433,12 @@ html.pointing .talks ol:has(> li:first-child > a:hover) {
 }
 
 /*
- * the page's own white, so the talk seems to settle in the middle of the
+ * the page's own black, so the talk seems to settle in the middle of the
  * page rather than open over it (spelled out, as older browsers don't
  * pass the page's colours down to a backdrop)
  */
 .player::backdrop {
-  background: #fff;
+  background: #000;
 }
 
 .player iframe {

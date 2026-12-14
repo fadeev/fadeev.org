@@ -68,9 +68,10 @@ export async function mount(laptop) {
         renderer.setSize(width, height, false);
       }
       renderer.render(scene, camera);
-      // Endpoints on the free edge in the lid's authored coordinate system.
+      // These endpoints are in the lid's original units. The compressed
+      // screen mesh has an extra scale and translation for its vertices.
       const edge = x => {
-        const p = screen.localToWorld(new T.Vector3(x, -20.98, -22.66)).project(camera);
+        const p = screen.parent.localToWorld(new T.Vector3(x, -20.98, -22.66)).project(camera);
         return new T.Vector2((p.x+1)*width/2, (1-p.y)*height/2);
       };
       const left = edge(-17.2), right = edge(17.2);

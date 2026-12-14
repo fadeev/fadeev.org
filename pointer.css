@@ -1,6 +1,6 @@
 /*
  * With a mouse or trackpad, the arrow gives way to a soft circle like
- * iPad's pointer: it dims and blurs what's under
+ * iPad's pointer: it softens and blurs what's under
  * it, grows in when the mouse first moves, and shrinks a little while
  * pressed. The shelf and the CV both use it, with pointer.js.
  */
@@ -65,17 +65,17 @@ html:has(dialog[open]) .pointer {
 }
 
 /*
- * behind a link, a plain grey tint that darkens the page but not the
+ * behind a link, a plain grey tint that lightens the page but not the
  * link's text, which a blur would smear
  */
 .pointer.snapped {
-  mix-blend-mode: multiply;
+  mix-blend-mode: screen;
 }
 
 .pointer.snapped::before {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
-  background: #ececec;
+  background: #29292c;
 }
 
 /* the pill's label fades in once the shape has stretched */
