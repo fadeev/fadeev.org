@@ -6,6 +6,11 @@
 # Each page at its own address, without .html. Netlify matches an address
 # with or without a trailing slash, so /anuma/ is served too.
 [[redirects]]
+  from = "/purpose"
+  to = "/purpose.html"
+  status = 200
+
+[[redirects]]
   from = "/anuma"
   to = "/anuma.html"
   status = 200

@@ -207,11 +207,13 @@ body {
   --phone-h: calc(var(--scol) * (294 / 486 + 1359 / 1654) / 2);
   /*
    * The same space between every pair of products, from the edge of one
-   * to the edge of the next, terminals included. At first the phone has
-   * most of the window, and the laptop after it is partly in view, its
+   * to the edge of the next, terminals included. At first the phones have
+   * most of the window, and the laptop after them is partly in view, its
    * terminals waiting until it's swiped all the way in.
    */
   --apart: 17vw;
+  /* but two phones in a row stand closer, as a pair, a quarter of a phone apart */
+  --pair: max(3rem, var(--phone-h) * 428 / 900 / 4);
   /* the phone stands in from the edge, with room for at least twice the laptop's terminals */
   --phone-left: max(var(--scol) * 100 / 486, 17vw);
   /* how much taller than the laptop the tallest product stands */
@@ -281,6 +283,10 @@ html::-webkit-scrollbar {
   margin-left: calc(var(--apart) - var(--scol) * 100 / 1654);
 }
 
+.chapter:has(> .phone) + .chapter:has(> .phone) {
+  margin-left: var(--pair);
+}
+
 html.dragging {
   -webkit-user-select: none;
   user-select: none;
@@ -306,6 +312,7 @@ html.dragging {
     --phone-h: calc(var(--laptop-h) * 1.5);
     --phone-left: 2.5rem;
     --apart: 4.5rem; /* enough that the phone's caption, running on past it, clears the laptop's */
+    --pair: var(--apart); /* one product a swipe, so the phones needn't pair up */
     --dcap: 4.6rem; /* the caption, and the line under it that says it opens */
     width: auto;
   }
@@ -380,7 +387,8 @@ figcaption {
   --h: calc(var(--col) * 294 / 486);
 }
 
-.device.phone {
+/* the first product, a phone, stands in from the edge; the next one is just --apart after it */
+.chapter:first-child .device.phone {
   margin-left: var(--phone-left);
 }
 
@@ -696,8 +704,9 @@ body.reading {
   view-transition-name: companion;
 }
 
-/* dark, too, in the moment before its first frame arrives */
-.companion .iphone-screen {
+/* dark, too, in the moment before its first frame arrives, as Purpose's is throughout */
+.companion .iphone-screen,
+.device[data-case="purpose"] .iphone-screen {
   background: #000;
 }
 

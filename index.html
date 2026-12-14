@@ -16,10 +16,10 @@
 <meta property="og:url" content="https://fadeev.org/">
 <meta property="og:title" content="Denis Fadeev">
 <meta property="og:description" content="Denis Fadeev turns new technology into products people can use. Most recently he designed and built multiplayer AI at Anuma; before that, he created Ignite CLI and led developer experience at ZetaChain.">
-<meta property="og:image" content="https://fadeev.org/images/preview.jpg?v=2">
+<meta property="og:image" content="https://fadeev.org/images/preview.jpg?v=3">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1260">
-<meta property="og:image:alt" content="Anuma's map of people nearby on an iPhone, beside ZetaChain's docs on a laptop">
+<meta property="og:image:alt" content="Purpose's day and Anuma's map of people nearby on two iPhones, with ZetaChain's docs on a laptop at the edge">
 <meta name="twitter:card" content="summary_large_image">
 <!-- who the site is about, for search engines -->
 <script type="application/ld+json">
@@ -38,7 +38,7 @@
 }
 </script>
 <link rel="stylesheet" href="/pointer.css?v=1">
-<link rel="stylesheet" href="/site.css?v=tagline-2">
+<link rel="stylesheet" href="/site.css?v=purpose">
 </head>
 <!-- the shelf of products; a case study or About opens over it, marked by .reading -->
 <body>
@@ -60,6 +60,18 @@
   </a>
 
   <main class="chapters">
+    <section class="chapter" aria-label="Purpose">
+      <figure class="device phone" data-case="purpose" tabindex="0" role="link" aria-label="Purpose case study">
+        <div class="iphone">
+          <div class="iphone-inner" data-hardware="iphone" aria-hidden="true">
+            <canvas class="hardware-frame" aria-hidden="true"></canvas>
+            <div class="hardware-content"><video class="iphone-screen" src="/images/purpose-highlight.mp4" poster="/images/purpose-highlight.jpg" muted autoplay loop playsinline preload="auto"></video></div>
+          </div>
+        </div>
+        <figcaption><strong>Purpose</strong>Designed and built, 2026<span class="case-link">Case study →</span></figcaption>
+      </figure>
+    </section>
+
     <section class="chapter" aria-label="Anuma">
       <figure class="device phone" data-case="anuma" tabindex="0" role="link" aria-label="Anuma case study">
         <div class="iphone">
@@ -202,6 +214,46 @@
   </main>
 
   <!-- a product's case study, opened by clicking it on the shelf -->
+  <article class="case" id="purpose" hidden aria-labelledby="purpose-title">
+    <a class="case-back" href="/"><svg viewBox="0 0 9 16" aria-hidden="true"><path d="M7.5 1.5 1.5 8l6 6.5"/></svg>Back</a>
+    <div class="case-device"></div>
+
+    <h1 id="purpose-title">Purpose</h1>
+    <p class="role">Designed and built, 2026</p>
+
+    <p class="lede">Purpose is a concept for one app for all your money: cash, stocks and crypto, in accounts of your own or shared with someone, with an assistant you can ask about any of it.</p>
+
+    <p class="lede">I designed it and built it as a prototype. The recording above runs through it in a minute and a half. The money and the people in it are made up.</p>
+
+    <h2>The day, in a few lines</h2>
+    <p>Purpose opens on a short note about your day, written from what you hold: what moved, what your staked coins earned, and what's waiting on you. Under it is everything you own in one list, cash, coins and shares together, and after them the accounts you share.</p>
+    <p>When something needs your attention, the note leads with it. When USDT slipped under a dollar, the note said so first, and Cash counted it at its market price until it recovered, then marked it back at $1.</p>
+
+    <h2>Ask anything</h2>
+    <p>A bar at the bottom of every screen takes a question. Ask how your portfolio is doing, and it answers in a few sentences, then shows the total as one bar split into accounts, each of which opens to show what's in it. On a coin's or a stock's page, you ask about that one.</p>
+    <p>Some answers are things to use, not just read. Ask what $100 a month in Bitcoin would have made, and the answer is a chart with two sliders, for how much and since when, and a button that buys that amount, following the sliders as they move.</p>
+
+    <h2>Keep, Trade and Degen</h2>
+    <p>Each holding sits in Keep, Trade or Degen, and its page changes to match. Keep is for the long run, and shows quietly what the holding is worth to you and what you've made since you bought it. Trade shows the live price with the bid and ask, your average price across the chart, and where you bought and sold. Degen is trading turned up loud: a feed of what other people are buying and selling as it happens, and a screen that fills with falling arrows as the price drops. A menu at the top of the page switches between them.</p>
+
+    <h2>Sending money</h2>
+    <p>Plus opens what you can do with money: add it, send it, receive it, swap it, or start a shared account. Sending starts from the people you've paid before, then an amount, with what you sent them last time a tap away. The payment goes into the conversation like a question does: Send $25 to Sam, answered by a card that says who it goes to, from which account, and the fee, which is under a cent. Nothing moves until you slide.</p>
+
+    <h2>Shared accounts</h2>
+    <p>An account can belong to two people, each with a half: in the recording it's Family, between you and Maya. Deposits go straight in. Withdrawals over $500 need you both, and so does changing that rule. When Maya asks to send $1,200 for a flat deposit, you see who it's for and why, and approve it with a slide. It leaves as soon as you do, and a request nobody approves expires on its own. A second shared account, for a trip, is waiting for Sam to join.</p>
+
+    <h2>Compare and swap</h2>
+    <p>Drop one holding on another, and Purpose offers to compare them or to swap one for the other. Compare lays their charts over each other, as change rather than price, beside what each costs, what you hold of it and how big its market is, with a button to make the swap.</p>
+
+    <div class="case-end">
+      <p>Let's talk.</p>
+      <a class="pill" href="mailto:denis@fadeev.org">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6L8.91302 9.91697C11.4616 11.361 12.5384 11.361 15.087 9.91697L22 6"/><path d="M2.01577 13.4756C2.08114 16.5412 2.11383 18.0739 3.24496 19.2094C4.37608 20.3448 5.95033 20.3843 9.09883 20.4634C11.0393 20.5122 12.9607 20.5122 14.9012 20.4634C18.0497 20.3843 19.6239 20.3448 20.7551 19.2094C21.8862 18.0739 21.9189 16.5412 21.9842 13.4756C22.0053 12.4899 22.0053 11.5101 21.9842 10.5244C21.9189 7.45886 21.8862 5.92609 20.7551 4.79066C19.6239 3.65523 18.0497 3.61568 14.9012 3.53657C12.9607 3.48781 11.0393 3.48781 9.09882 3.53656C5.95033 3.61566 4.37608 3.65521 3.24495 4.79065C2.11382 5.92608 2.08114 7.45885 2.01576 10.5244C1.99474 11.5101 1.99475 12.4899 2.01577 13.4756Z"/></svg>
+        denis@fadeev.org
+      </a>
+    </div>
+  </article>
+
   <article class="case" id="anuma" hidden aria-labelledby="anuma-title">
     <a class="case-back" href="/"><svg viewBox="0 0 9 16" aria-hidden="true"><path d="M7.5 1.5 1.5 8l6 6.5"/></svg>Back</a>
     <div class="case-device">

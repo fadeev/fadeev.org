@@ -1,11 +1,11 @@
 /*
  * Writes a copy of index.html for each page the shelf opens, at
- * anuma.html, zetachain.html, ignite.html and about.html, which Netlify
- * serves at /anuma and the rest. Each copy is the same page, which opens
- * its case study or About from the address, but with a title, description
- * and link preview of its own, so a shared link shows that page's card.
- * Netlify runs it on every deploy (see netlify.toml); the copies aren't
- * kept in the repository. Run it with `node build.js`.
+ * purpose.html, anuma.html, zetachain.html, ignite.html and about.html,
+ * which Netlify serves at /purpose and the rest. Each copy is the same
+ * page, which opens its case study or About from the address, but with a
+ * title, description and link preview of its own, so a shared link shows
+ * that page's card. Netlify runs it on every deploy (see netlify.toml);
+ * the copies aren't kept in the repository. Run it with `node build.js`.
  */
 const { readFileSync, writeFileSync } = require("fs");
 
@@ -25,6 +25,11 @@ const site = "https://fadeev.org";
 const name = "Denis Fadeev";
 
 const pages = {
+  purpose: {
+    title: "Purpose",
+    description: "Purpose, a money app Denis Fadeev designed and built as a concept: cash, stocks and crypto in one list, accounts shared with someone, and an assistant you can ask about any of it.",
+    alt: "Purpose on an iPhone: a note on the day, above cash, coins and shares",
+  },
   anuma: {
     title: "Anuma",
     description: "What Denis Fadeev designed and built at Anuma, multiplayer AI for real life: People Nearby, memory, the things its AI makes, and the SDK under it.",

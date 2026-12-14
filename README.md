@@ -15,7 +15,7 @@ serves the site at http://localhost:8080, reloading on every save. Every address
 
 ## Deploying
 
-The shelf shows WebP renders of the iPhone and Pro Display XDR. The Anuma and Tendermint case studies load the corresponding meshopt-compressed GLBs in `devices/`, with the existing videos and wallet over their screens.
+The shelf shows WebP renders of the iPhone and Pro Display XDR. The Purpose, Anuma and Tendermint case studies load the corresponding meshopt-compressed GLBs in `devices/`, with the existing videos and wallet over their screens.
 
 The ZetaChain laptop uses Three.js and the GLB in `laptop-3d/`. The build bundles its browser modules with esbuild. After editing those modules, run `node build.js` to refresh the bundles.
 
@@ -25,7 +25,7 @@ The ZetaChain laptop uses Three.js and the GLB in `laptop-3d/`. The build bundle
 npx @gltf-transform/cli@4 optimize source.glb laptop-3d/macbook.glb --compress meshopt --texture-compress webp --texture-size 2048 --simplify false --join false --flatten false --instance false --palette false
 ```
 
-Netlify hosts the site. On each deploy it runs `node build.js`, which writes a copy of `index.html` for each page (`anuma.html`, `zetachain.html`, `ignite.html`, `about.html`) with that page's own title, description and link preview, and `netlify.toml` serves them at `/anuma` and the rest. The copies aren't kept in the repository.
+Netlify hosts the site. On each deploy it runs `node build.js`, which writes a copy of `index.html` for each page (`purpose.html`, `anuma.html`, `zetachain.html`, `ignite.html`, `about.html`) with that page's own title, description and link preview, and `netlify.toml` serves them at `/purpose` and the rest. The copies aren't kept in the repository.
 
 The link previews are screenshots in `images/preview*.jpg`, 2400 by 1260, retaken by hand when a page's top changes: the page at the top of a 1200×630 window at 2×, with the ⓘ, Back and the shelf's Terminal windows hidden and the recordings on their first frame. After retaking them, raise the `?v=` on `preview.jpg` in `index.html` (the build gives every page's preview the same one), so X, LinkedIn, Slack and Messages fetch the new pictures instead of cached ones.
 
